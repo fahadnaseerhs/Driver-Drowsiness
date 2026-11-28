@@ -1,8 +1,57 @@
 # SG-2 — Eye State & Blink Analysis
 
-**Owners:** Anss Ahmad & Sammi — NUST 457506, 455712 — *confirm the ID ↔ name pairing in `documentation/team.md`*
+**Team:** G2-D1 · **Sub-group:** SG-2
+**Owners:** Anss Ahmad & Abdul Sammi Khan — NUST 457506, 455712 — *confirm the ID ↔ name pairing in `documentation/team.md`*
 **Status:** 🟢 GREEN — baseline implemented, runs on mock data, 0 contract violations;
-live webcam demo added. No real-data accuracy yet.
+live webcam demo, backup algorithm and latency benchmark added. No real-data accuracy yet.
+
+## Midterm submission
+
+| | |
+|---|---|
+| Midterm evaluation README | [`midterm/README_mid_evaluation.md`](midterm/README_mid_evaluation.md) |
+| Runnable code (demo, backup, benchmark) | [`midterm/code/`](midterm/code/) — how to run: [`midterm/code/README.md`](midterm/code/README.md) |
+| Latency / FPS results | [`midterm/latency.md`](midterm/latency.md) |
+| Demo video + how to record it | [`midterm/demo_video.mp4`](midterm/demo_video.mp4) · [`midterm/RECORD_DEMO.md`](midterm/RECORD_DEMO.md) |
+| Project board tasks | [`midterm/PROJECT_BOARD_TASKS.md`](midterm/PROJECT_BOARD_TASKS.md) |
+| Email draft | [`midterm/EMAIL_DRAFT.md`](midterm/EMAIL_DRAFT.md) |
+
+### Primary algorithm — MediaPipe Face Mesh landmarks + Eye Aspect Ratio (EAR)
+
+SG-1's MediaPipe Face Mesh (BlazeFace detector + CNN landmark regressor, 468 points mapped
+to iBUG-68) gives 6 points per eye; SG-2 computes EAR = (‖p2−p6‖ + ‖p3−p5‖) / (2‖p1−p4‖) and
+thresholds it with hysteresis. **Why:** Face Mesh tracks between frames, so it is real-time on
+a laptop CPU and has a GPU/TFLite path for the Jetson; it is far more robust than HOG under
+head turns and partial occlusion. EAR on top is arithmetic (~0.01 ms), explainable and
+scale-invariant — the right cost profile for an 8 GB Jetson shared with five other modules.
+
+### Backup algorithm — dlib HOG face detector + 68-landmark predictor + the same EAR
+
+`python midterm/code/demo.py --algo backup`. **Why:** fully independent of MediaPipe (different
+detector, different landmark model), so if Face Mesh fails on a driver, a camera or a Jetson
+build, we still have a working eye-state cue. Because the EAR stage is identical, comparing the
+two separates landmark errors from EAR-rule errors. Trade-off: HOG is frontal-only, weaker in
+low light and slower on CPU (see [`midterm/latency.md`](midterm/latency.md)), so it is the
+backup, not the default.
+
+## Open-source code
+
+**Open-source libraries and models used:**
+
+| Library / model | Used for | Source |
+|---|---|---|
+| MediaPipe 0.10.14 — Face Mesh (BlazeFace + face landmark model, bundled in the wheel) | Primary landmarks (via SG-1) | https://github.com/google-ai-edge/mediapipe |
+| OpenCV 4.10 (`opencv-python`) | Camera/video I/O, drawing, `VideoWriter` | https://github.com/opencv/opencv-python |
+| dlib 19.24 (`dlib-bin` prebuilt wheel) — HOG frontal face detector | Backup face detection | http://dlib.net · https://github.com/davisking/dlib · https://pypi.org/project/dlib-bin/ |
+| `shape_predictor_68_face_landmarks.dat` (dlib, trained on iBUG 300-W) | Backup 68 landmarks | http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2 (downloaded on first run, not committed) |
+| NumPy 1.26 | Arrays (OpenCV/MediaPipe dependency) | https://numpy.org |
+| PyYAML 6.0 | Config files | https://pyyaml.org |
+| EAR formula | Soukupová & Čech, *Real-Time Eye Blink Detection using Facial Landmarks*, CVWW 2016 | https://vision.fe.uni-lj.si/cvww2016/proceedings/papers/05.pdf |
+| Sample clip `midterm/code/sample.mp4` | Built from dlib's example image `examples/faces/2009_004587.jpg` | https://github.com/davisking/dlib/tree/master/examples/faces |
+| 468→68 Face Mesh index mapping | Community mapping used by SG-1 | `module_sg1/src/face_landmarks.py` |
+
+No tutorial code was copied verbatim. The early prototype (dlib + `imutils`, in the style of
+the common EAR blink-detection tutorials) was rewritten as `backup_dlib.py` without `imutils`.
 
 ## 1. Purpose
 
@@ -29,7 +78,7 @@ CAMERA ─► SG-1 face + 68 landmarks ─► SG-2 EYE (EAR) ─┐
 |---|---|---|
 | **EAR on landmarks** (Soukupová & Čech, 2016) | **Baseline** — `src/eye_state.py` | ~0.01 ms/frame, no model, explainable, scale-invariant. Weak on glasses, glare, low light, large head yaw. |
 | **MobileNetV2 open/closed classifier** on SG-1's eye ROIs | **Comparison** (Labs 5–6) | Learns appearance, so it copes better with glasses and dim light; costs memory and FPS on the Jetson. Ties EAR at 49 in the decision matrix, so the choice is made with measured numbers. |
-| dlib HOG + 68-point predictor, same EAR | Landmark-source cross-check | Same EAR maths on a different landmark detector; useful to tell an EAR failure apart from an SG-1 landmark failure. |
+| dlib HOG + 68-point predictor, same EAR | **Backup** — `midterm/code/backup_dlib.py`, `--algo backup` | Same EAR maths on a different landmark detector; tells an EAR failure apart from an SG-1 landmark failure, and is a fallback if MediaPipe is unavailable. |
 
 ## 2. Dependencies
 
@@ -157,9 +206,9 @@ Live webcam, SG-1 + SG-2 together (copy from the summary line `live_demo.py` pri
 
 | Metric | Value | Hardware |
 |---|---|---|
-| FPS | — | *laptop CPU + webcam model* |
-| SG-1 + SG-2 latency | — ms/frame | |
-| Contract violations | — | |
+| FPS (algorithm, 1000/mean) | 175 primary · 42 backup | HP ZBook Fury 15 G7, i9-10885H CPU, 1280×720 |
+| SG-1 + SG-2 latency | 5.7 ms/frame primary · 23.8 ms/frame backup (mean) | same; full table in [`midterm/latency.md`](midterm/latency.md) |
+| Contract violations | 0 | |
 
 **No accuracy figure exists**, because accuracy needs labelled real video. The mock is
 synthetic and geometrically perfect; it would flatter any method, including a bad one.
