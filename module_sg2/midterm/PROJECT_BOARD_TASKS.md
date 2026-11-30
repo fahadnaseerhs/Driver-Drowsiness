@@ -15,8 +15,8 @@ Owners: **Anss Ahmad** = code, **Abdul Sammi Khan** = docs / data / recording.
 | Midterm demo script with `--record` / `--duration` | Anss Ahmad | Done | - |
 | Latency benchmark primary vs backup (`benchmark.py`, `latency.md`) | Anss Ahmad | Done | Jetson Orin Nano numbers pending (no SG-6 pair, risk R10) |
 | Module + midterm READMEs, interface table for SG-4 | Abdul Sammi Khan | Done (review) | - |
-| Record 30 s demo video (`RECORD_DEMO.md`) | Abdul Sammi Khan | To do | Needs a well-lit room; glasses for the last segment |
-| Send midterm email to TA with video attached (`EMAIL_DRAFT.md`) | Abdul Sammi Khan | To do | Video must be recorded (and compressed if > 20 MB) |
+| Record 30 s demo video (`RECORD_DEMO.md`) | Abdul Sammi Khan | Done (`demo_video.mp4`, 30 s, 17 MB) | - |
+| Send midterm email to TA with video attached (`EMAIL_DRAFT.md`) | Abdul Sammi Khan | To do | - |
 | Record labelled real clips incl. glasses + dim light (`datasets/clips/`) | Abdul Sammi Khan | To do | Risk R1: no glasses / night coverage yet |
 | Baseline accuracy on real clips (blink F1, closure F1) | Anss Ahmad | To do | Blocked by labelled clips |
 | EAR threshold study / per-driver normalisation | Anss Ahmad | To do | Blocked by labelled clips |
