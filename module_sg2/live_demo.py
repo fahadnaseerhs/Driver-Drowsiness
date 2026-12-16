@@ -135,7 +135,7 @@ def _text(cv2, view, s: str, org: tuple[int, int], colour=WHITE, scale: float = 
 def draw_hud(cv2, view, eye: EyeResult, analyser: EyeStateAnalyser,
              rate: float | None, fps: float, violations: int, alert_s: float) -> None:
     _panel(cv2, view, 8, 8, 330, 182)
-    _text(cv2, view, "SG-2 Eye / Blink  (EAR baseline)", (18, 32), YELLOW, 0.58, 2)
+    _text(cv2, view, "SG-2 Eye / Blink", (18, 32), YELLOW, 0.58, 2)
     if eye.valid:
         _text(cv2, view, f"EAR  avg {eye.ear:.3f}   R {eye.ear_right or 0:.3f}  "
                          f"L {eye.ear_left or 0:.3f}", (18, 58))
