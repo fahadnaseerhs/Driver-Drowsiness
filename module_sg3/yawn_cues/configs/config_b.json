@@ -1,0 +1,8 @@
+{
+ "name": "B_tuned_outer_open",
+ "feature": "outer_open",
+ "T": 0.18,
+ "P": 1.5,
+ "gap": 0.0,
+ "smooth": 9
+}

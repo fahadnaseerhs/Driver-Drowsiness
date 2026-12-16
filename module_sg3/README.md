@@ -4,6 +4,13 @@
 **Status:** 🟢 GREEN — baseline implemented, runs on mock data, 0 contract violations.
 No real-data accuracy yet.
 
+> **Real-data work:** the YawDD evaluation, the selected method (Config B, outer-lip
+> opening / face height, F1 0.95, 9/10 yawns, 0 false alarms, leave-one-person-out)
+> and the backup classifier (Config C) live in [`yawn_cues/`](yawn_cues/README.md).
+> See [`yawn_cues/docs/DECISION.md`](yawn_cues/docs/DECISION.md) and
+> [`yawn_cues/docs/INTERFACE.md`](yawn_cues/docs/INTERFACE.md). Raw videos are not
+> committed (YawDD terms); only per-frame feature CSVs and labels.
+
 ## 1. Purpose
 
 Detect yawning from mouth geometry, providing fatigue evidence that is **independent
