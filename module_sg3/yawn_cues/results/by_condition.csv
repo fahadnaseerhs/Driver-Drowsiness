@@ -1,0 +1,10 @@
+config,condition,yawns,caught,false_alarms
+A,glasses,4,1,0
+A,no_glasses,5,2,0
+A,sunglasses,1,1,0
+B,glasses,4,3,0
+B,no_glasses,5,5,0
+B,sunglasses,1,1,0
+C,glasses,4,4,0
+C,no_glasses,5,5,3
+C,sunglasses,1,1,0
