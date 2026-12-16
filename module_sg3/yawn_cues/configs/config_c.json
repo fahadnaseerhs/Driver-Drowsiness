@@ -1,0 +1,16 @@
+{
+ "name": "C_window_classifier",
+ "W": 1.5,
+ "stride": 0.25,
+ "C": 0.03,
+ "p_thr": 0.8,
+ "k": 4,
+ "series": [
+  "mar",
+  "outer_open",
+  "inner_open",
+  "chin_nose",
+  "mouth_w"
+ ],
+ "model_file": "models/yawn_window_clf.json"
+}

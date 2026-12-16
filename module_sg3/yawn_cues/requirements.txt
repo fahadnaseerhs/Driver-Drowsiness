@@ -1,0 +1,8 @@
+numpy<2
+pandas<2.3
+scikit-learn
+matplotlib
+tabulate
+# only for real video / webcam (tools/extract_landmarks.py, tools/demo.py --video/--camera):
+opencv-python
+mediapipe==0.10.21

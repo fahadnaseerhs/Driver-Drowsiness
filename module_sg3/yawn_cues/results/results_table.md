@@ -1,0 +1,7 @@
+| config                               | yawns_caught   |   recall | recall_95CI   |   false_alarms |   FA_per_min |   precision |   F1 |   mean_delay_s | how_evaluated                  |
+|:-------------------------------------|:---------------|---------:|:--------------|---------------:|-------------:|------------:|-----:|---------------:|:-------------------------------|
+| A  baseline MAR>0.6, 1.5 s           | 4/10           |      0.4 | 0.17-0.69     |              0 |         0    |        1    | 0.57 |           1.58 | fixed, no tuning               |
+| B_old  MAR>0.5, 1.0 s (fake-data)    | 8/10           |      0.8 | 0.49-0.94     |              0 |         0    |        1    | 0.89 |           1.01 | fixed, tuned on synthetic data |
+| B_mar  tuned rule on MAR             | 9/10           |      0.9 | 0.60-0.98     |              3 |         0.31 |        0.75 | 0.82 |           0.56 | leave-one-person-out           |
+| B  tuned rule on outer-lip opening   | 9/10           |      0.9 | 0.60-0.98     |              0 |         0    |        1    | 0.95 |           1.57 | leave-one-person-out           |
+| C  window classifier (logistic reg.) | 10/10          |      1   | 0.72-1.00     |              3 |         0.31 |        0.77 | 0.87 |           1.26 | nested leave-one-person-out    |
