@@ -1,0 +1,376 @@
+{
+ "env": {
+  "cpu": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+  "ram_gb": 32,
+  "python": "3.11.9",
+  "os": "Windows 10.0.26200"
+ },
+ "warning": "TUNING CLIP, NOT A FAIR TEST. The midterm video has the EAR method's own eye outline and alert banner drawn on the frames, which favours the two MediaPipe methods and disturbs all three. It was also used to set the blink-score and dlib thresholds. Use the speed and memory columns; do not quote the accuracy columns.",
+ "results": {
+  "ear": {
+   "name": "MediaPipe Face Mesh + EAR",
+   "pooled": {
+    "closed_frames": {
+     "tp": 111,
+     "fp": 0,
+     "fn": 0,
+     "tn": 268,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "blinks": {
+     "cued": 0,
+     "detected": 0,
+     "events": 0,
+     "recall": null,
+     "precision": null
+    },
+    "closures_detected": 3,
+    "closures": 3,
+    "auc_min": 1.0,
+    "face_found": 1.0
+   },
+   "clips": [
+    {
+     "closed_frames": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 111,
+      "fp": 0,
+      "fn": 0,
+      "tn": 268,
+      "accuracy": 1.0
+     },
+     "auc": 1.0,
+     "face_found": 1.0,
+     "closures": [
+      {
+       "start_s": 5.0,
+       "prompted_s": 1.2000000000000002,
+       "measured_s": 1.25
+      },
+      {
+       "start_s": 7.45,
+       "prompted_s": 1.1499999999999995,
+       "measured_s": 1.35
+      },
+      {
+       "start_s": 21.1,
+       "prompted_s": 3.1999999999999993,
+       "measured_s": 3.25
+      }
+     ],
+     "closures_detected": 3,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 230
+      },
+      "head_turn": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 38
+      }
+     }
+    }
+   ],
+   "failures": [],
+   "speed": {
+    "mean": 7.863414010511797,
+    "median": 7.578200000352808,
+    "p95": 9.813900000153808,
+    "frames": 571,
+    "added_mb": 91.51692800000001,
+    "peak_mb": 206.422016
+   }
+  },
+  "blink": {
+   "name": "MediaPipe learned blink score",
+   "pooled": {
+    "closed_frames": {
+     "tp": 111,
+     "fp": 0,
+     "fn": 0,
+     "tn": 268,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "accuracy": 1.0
+    },
+    "blinks": {
+     "cued": 0,
+     "detected": 0,
+     "events": 0,
+     "recall": null,
+     "precision": null
+    },
+    "closures_detected": 3,
+    "closures": 3,
+    "auc_min": 1.0,
+    "face_found": 1.0
+   },
+   "clips": [
+    {
+     "closed_frames": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 111,
+      "fp": 0,
+      "fn": 0,
+      "tn": 268,
+      "accuracy": 1.0
+     },
+     "auc": 1.0,
+     "face_found": 1.0,
+     "closures": [
+      {
+       "start_s": 5.0,
+       "prompted_s": 1.2000000000000002,
+       "measured_s": 1.25
+      },
+      {
+       "start_s": 7.45,
+       "prompted_s": 1.1499999999999995,
+       "measured_s": 1.35
+      },
+      {
+       "start_s": 21.1,
+       "prompted_s": 3.1999999999999993,
+       "measured_s": 3.25
+      }
+     ],
+     "closures_detected": 3,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 230
+      },
+      "head_turn": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 38
+      }
+     }
+    }
+   ],
+   "failures": [],
+   "speed": {
+    "mean": 21.131935901934135,
+    "median": 20.692099998996127,
+    "p95": 34.91349999967497,
+    "frames": 571,
+    "added_mb": 105.93484799999999,
+    "peak_mb": 220.778496
+   }
+  },
+  "dlib": {
+   "name": "dlib 68 landmarks + EAR",
+   "pooled": {
+    "closed_frames": {
+     "tp": 73,
+     "fp": 22,
+     "fn": 38,
+     "tn": 246,
+     "precision": 0.7684210526315789,
+     "recall": 0.6576576576576577,
+     "f1": 0.7087378640776699,
+     "accuracy": 0.841688654353562
+    },
+    "blinks": {
+     "cued": 0,
+     "detected": 0,
+     "events": 0,
+     "recall": null,
+     "precision": null
+    },
+    "closures_detected": 2,
+    "closures": 3,
+    "auc_min": 0.9330408397572577,
+    "face_found": 0.9472295514511874
+   },
+   "clips": [
+    {
+     "closed_frames": {
+      "precision": 0.7684210526315789,
+      "recall": 0.6576576576576577,
+      "f1": 0.7087378640776699,
+      "tp": 73,
+      "fp": 22,
+      "fn": 38,
+      "tn": 246,
+      "accuracy": 0.841688654353562
+     },
+     "auc": 0.9330408397572577,
+     "face_found": 0.9472295514511874,
+     "closures": [
+      {
+       "start_s": 5.0,
+       "prompted_s": 1.2000000000000002,
+       "measured_s": 0.9
+      },
+      {
+       "start_s": 7.45,
+       "prompted_s": 1.1499999999999995,
+       "measured_s": 1.35
+      },
+      {
+       "start_s": 21.1,
+       "prompted_s": 3.1999999999999993,
+       "measured_s": 0.45
+      }
+     ],
+     "closures_detected": 2,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.043478260869565216,
+       "face_lost": 0.0,
+       "frames": 230
+      },
+      "head_turn": {
+       "false_closed": 0.3157894736842105,
+       "face_lost": 0.0,
+       "frames": 38
+      }
+     }
+    }
+   ],
+   "failures": [
+    {
+     "clip": "demo_video",
+     "error": "face lost",
+     "condition": "frontal",
+     "start_s": 23.15,
+     "end_s": 23.5,
+     "frames": 8,
+     "mid_frame": 467,
+     "mean_signal": null
+    },
+    {
+     "clip": "demo_video",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 1.2,
+     "end_s": 1.4,
+     "frames": 5,
+     "mid_frame": 26,
+     "mean_signal": 0.279
+    },
+    {
+     "clip": "demo_video",
+     "error": "said CLOSED, was open",
+     "condition": "head_turn",
+     "start_s": 12.5,
+     "end_s": 12.7,
+     "frames": 5,
+     "mid_frame": 252,
+     "mean_signal": 0.283
+    },
+    {
+     "clip": "demo_video",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 20.05,
+     "end_s": 20.2,
+     "frames": 4,
+     "mid_frame": 403,
+     "mean_signal": 0.286
+    },
+    {
+     "clip": "demo_video",
+     "error": "said OPEN, was closed",
+     "condition": "frontal",
+     "start_s": 22.4,
+     "end_s": 22.55,
+     "frames": 4,
+     "mid_frame": 450,
+     "mean_signal": 0.331
+    },
+    {
+     "clip": "demo_video",
+     "error": "said OPEN, was closed",
+     "condition": "frontal",
+     "start_s": 5.05,
+     "end_s": 5.15,
+     "frames": 3,
+     "mid_frame": 102,
+     "mean_signal": 0.307
+    },
+    {
+     "clip": "demo_video",
+     "error": "said CLOSED, was open",
+     "condition": "head_turn",
+     "start_s": 11.85,
+     "end_s": 11.95,
+     "frames": 3,
+     "mid_frame": 238,
+     "mean_signal": 0.259
+    },
+    {
+     "clip": "demo_video",
+     "error": "said OPEN, was closed",
+     "condition": "frontal",
+     "start_s": 21.8,
+     "end_s": 21.9,
+     "frames": 3,
+     "mid_frame": 437,
+     "mean_signal": 0.324
+    },
+    {
+     "clip": "demo_video",
+     "error": "face lost",
+     "condition": "frontal",
+     "start_s": 22.6,
+     "end_s": 22.7,
+     "frames": 3,
+     "mid_frame": 453,
+     "mean_signal": null
+    },
+    {
+     "clip": "demo_video",
+     "error": "face lost",
+     "condition": "frontal",
+     "start_s": 22.95,
+     "end_s": 23.05,
+     "frames": 3,
+     "mid_frame": 460,
+     "mean_signal": null
+    }
+   ],
+   "speed": {
+    "mean": 23.243107005251602,
+    "median": 23.220700000820216,
+    "p95": 26.659499999368563,
+    "frames": 571,
+    "added_mb": 90.599424,
+    "peak_mb": 205.582336
+   }
+  }
+ }
+}

@@ -1,9 +1,21 @@
 # SG-2 — Eye State & Blink Analysis
 
 **Team:** G2-D1 · **Sub-group:** SG-2
-**Owners:** Anss Ahmad & Abdul Sammi Khan — NUST 457506, 455712 — *confirm the ID ↔ name pairing in `documentation/team.md`*
+**Owners:** Anss Ahmad (457506), Abdul Sammi Khan (455712)
 **Status:** 🟢 GREEN — baseline implemented, runs on mock data, 0 contract violations;
-live webcam demo, backup algorithm and latency benchmark added. No real-data accuracy yet.
+live webcam demo, backup algorithm and latency benchmark added. Lab 11 adds a menu program,
+a second eye-state method and a real-data comparison. Final accuracy on the prompted test
+clip is still to be measured.
+
+## Lab 11: real input, three methods
+
+Report, how to run, results and limits: [`lab11/README.md`](lab11/README.md).
+
+```bash
+python module_sg2/lab11/app.py        # choose the algorithm, then live camera / video / CSV
+```
+
+Real output for SG-4: [`results/lab11/for_sg4/`](results/lab11/for_sg4/).
 
 ## Midterm submission
 
@@ -43,6 +55,7 @@ backup, not the default.
 | MediaPipe 0.10.14 — Face Mesh (BlazeFace + face landmark model, bundled in the wheel) | Primary landmarks (via SG-1) | https://github.com/google-ai-edge/mediapipe |
 | OpenCV 4.10 (`opencv-python`) | Camera/video I/O, drawing, `VideoWriter` | https://github.com/opencv/opencv-python |
 | dlib 19.24 (`dlib-bin` prebuilt wheel) — HOG frontal face detector | Backup face detection | http://dlib.net · https://github.com/davisking/dlib · https://pypi.org/project/dlib-bin/ |
+| MediaPipe Face Landmarker model `face_landmarker.task` (blendshape scores) | Lab 11 blink-score method | https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker (downloaded on first run, not committed) |
 | `shape_predictor_68_face_landmarks.dat` (dlib, trained on iBUG 300-W) | Backup 68 landmarks | http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2 (downloaded on first run, not committed) |
 | NumPy 1.26 | Arrays (OpenCV/MediaPipe dependency) | https://numpy.org |
 | PyYAML 6.0 | Config files | https://pyyaml.org |
@@ -181,7 +194,9 @@ Config: `configs/default.yaml` — `ear_threshold`, `hysteresis`, `min_blink_s`,
   upstream failure, reset between clips.
 - `tests/test_live_demo.py` — 4 tests for the demo's alert and blink-rate helpers
   (no camera needed).
-- Real clips: **none yet.** Risk R1 (no glasses, no night coverage) is owned by this
+- `tests/test_lab11.py` — 12 tests for the Lab 11 file formats, blink-score method and scoring.
+- Real clips: the midterm webcam video (tuning only) and the prompted Lab 11 recordings, see
+  [`lab11/README.md`](lab11/README.md). No glasses or night coverage yet. Risk R1 (no glasses, no night coverage) is owned by this
   sub-group and has the longest lead time of anything on the register.
 
 ## 6. Current performance
