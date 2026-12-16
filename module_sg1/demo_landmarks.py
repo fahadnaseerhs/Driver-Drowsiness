@@ -76,7 +76,7 @@ def draw_overlay(img, res) -> None:
             cv2.rectangle(img, (box.x, box.y), (box.x + box.w, box.y + box.h), colour, 1)
 
 
-def draw_console(h: int, res, fps: float) -> "object":
+def draw_console(h: int, res, fps: float) -> object:
     """Render the side console: per-group coordinates, two landmarks per row."""
     import cv2
     import numpy as np
