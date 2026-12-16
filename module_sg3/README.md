@@ -1,8 +1,8 @@
 # SG-3 — Yawn & Facial-Cue Analysis
 
-**Owners:** NUST 456020, 456910 — *confirm names, see `documentation/team.md`*
-**Status:** 🟢 GREEN — baseline implemented, runs on mock data, 0 contract violations.
-No real-data accuracy yet.
+**Owners:** Shaheer Asghar (456020), Huzyepha Javaid (467746)
+**Status:** 🟢 GREEN — mock baseline passes with 0 contract violations; real-data
+method selected on YawDD (Config B, F1 0.95). Jetson timing not yet measured.
 
 > **Real-data work:** the YawDD evaluation, the selected method (Config B, outer-lip
 > opening / face height, F1 0.95, 9/10 yawns, 0 false alarms, leave-one-person-out)
@@ -112,11 +112,20 @@ Measured on `mock_face.json`, 300 frames, Windows AMD64, CPython 3.12:
 | Yawn events | 1 / 1 scripted ✓ |
 | Contract violations | 0 |
 
+Real data — YawDD, 30 videos, 10 people, 10 yawns, leave-one-person-out, desktop CPU
+(full table in [`yawn_cues/docs/DECISION.md`](yawn_cues/docs/DECISION.md)):
+
+| Config | Yawns caught | False alarms | F1 | Mean alert delay |
+|---|---|---|---|---|
+| A — MAR > 0.6 for 1.5 s (baseline) | 4/10 | 0 | 0.57 | 1.6 s |
+| **B — outer-lip opening / face height > 0.18 for 1.5 s (primary)** | **9/10** | **0** | **0.95** | 1.6 s |
+| C — logistic regression on 1.5 s windows (backup) | 10/10 | 3 | 0.87 | 1.3 s |
+
 | Metric | Target | Measured |
 |---|---|---|
-| Yawn detection F1 | > 0.85 | — |
-| False positives while talking | < 0.1 / min | — |
-| Accuracy with a hand over the mouth | documented | — |
+| Yawn detection F1 | > 0.85 | **0.95** (Config B) ✓ |
+| False alarms in talking videos | low | 0 (B), 3 in one video (C) |
+| Accuracy with a hand over the mouth | documented | not tested — no such clips |
 
 ## A bug already found and fixed here
 
@@ -134,11 +143,13 @@ as a positive detection is a bug**, not a quirk.
 
 ## Still owed
 
-- [ ] Real labelled clips, including a driver talking (Lab 4)
-- [ ] Baseline accuracy on real data (Lab 4)
-- [ ] **MobileNet yawn-classifier comparison** (Labs 5–6) — ties with MAR at 49, so it
-      must be measured, not argued
-- [ ] `mar_threshold` parameter study across subjects (Lab 5)
-- [ ] False-positive rate while talking, laughing, drinking (Lab 7)
+- [x] Real labelled clips, including drivers talking — YawDD, 30 videos (`yawn_cues/data/`)
+- [x] Baseline accuracy on real data — Config A, F1 0.57
+- [x] Alternative methods compared with evidence — Configs B and C (`yawn_cues/docs/DECISION.md`)
+- [x] Threshold / persistence study across subjects — leave-one-person-out
+- [x] False-alarm rate while talking — measured on the talking videos
+- [ ] Laughing, drinking, hand over the mouth — not yet tested
+- [ ] Run and time Config B on the Jetson Orin Nano
+- [ ] Swap the V1 MAR detector in `src/yawn_detect.py` for Config B once SG-1 supplies refined-mesh landmarks
 - [ ] Consider additional fatigue cues: head nodding (needs SG-1 head pose), blink
       morphology, eye rubbing (Lab 7 stretch)
