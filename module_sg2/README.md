@@ -4,8 +4,8 @@
 **Owners:** Anss Ahmad (457506), Abdul Sammi Khan (455712)
 **Status:** 🟢 GREEN — baseline implemented, runs on mock data, 0 contract violations;
 live webcam demo, backup algorithm and latency benchmark added. Lab 11 adds a menu program,
-a second eye-state method and a real-data comparison. Final accuracy on the prompted test
-clip is still to be measured.
+a second eye-state method and a real-data comparison on two people: frame F1 0.99 for the
+learned blink score, 0.92 for EAR.
 
 ## Lab 11: real input, three methods
 
@@ -27,6 +27,10 @@ Real output for SG-4: [`results/lab11/for_sg4/`](results/lab11/for_sg4/).
 | Demo video + how to record it | [`midterm/demo_video.mp4`](midterm/demo_video.mp4) · [`midterm/RECORD_DEMO.md`](midterm/RECORD_DEMO.md) |
 | Project board tasks | [`midterm/PROJECT_BOARD_TASKS.md`](midterm/PROJECT_BOARD_TASKS.md) |
 | Email draft | [`midterm/EMAIL_DRAFT.md`](midterm/EMAIL_DRAFT.md) |
+
+> The two sections below describe the midterm choice. Lab 11 measured the methods on real
+> clips and made the learned blink score primary and EAR the backup:
+> [`lab11/README.md`](lab11/README.md), Task 6.
 
 ### Primary algorithm — MediaPipe Face Mesh landmarks + Eye Aspect Ratio (EAR)
 
@@ -194,7 +198,7 @@ Config: `configs/default.yaml` — `ear_threshold`, `hysteresis`, `min_blink_s`,
   upstream failure, reset between clips.
 - `tests/test_live_demo.py` — 4 tests for the demo's alert and blink-rate helpers
   (no camera needed).
-- `tests/test_lab11.py` — 12 tests for the Lab 11 file formats, blink-score method and scoring.
+- `tests/test_lab11.py` — 13 tests for the Lab 11 file formats, blink-score method and scoring.
 - Real clips: the midterm webcam video (tuning only) and the prompted Lab 11 recordings, see
   [`lab11/README.md`](lab11/README.md). No glasses or night coverage yet. Risk R1 (no glasses, no night coverage) is owned by this
   sub-group and has the longest lead time of anything on the register.
@@ -225,20 +229,20 @@ Live webcam, SG-1 + SG-2 together (copy from the summary line `live_demo.py` pri
 | SG-1 + SG-2 latency | 5.7 ms/frame primary · 23.8 ms/frame backup (mean) | same; full table in [`midterm/latency.md`](midterm/latency.md) |
 | Contract violations | 0 | |
 
-**No accuracy figure exists**, because accuracy needs labelled real video. The mock is
-synthetic and geometrically perfect; it would flatter any method, including a bad one.
+Accuracy on the two Lab 11 test clips (two people, 128 s, indoors, no glasses). The mock is not
+used for this: it is synthetic and would flatter any method.
 
-| Metric | Target | Measured |
-|---|---|---|
-| Blink detection F1 | > 0.90 | — |
-| Closure detection F1 | > 0.95 | — |
-| Accuracy with glasses | > 0.85 | — |
-| Accuracy at night | > 0.80 | — |
+| Metric | Target | EAR | Blink score |
+|---|---|---|---|
+| Blink detection F1 | > 0.90 | 0.96 | 1.00 |
+| Closed-eye frame F1 | > 0.95 | 0.92 (missed) | 0.99 |
+| Accuracy with glasses | > 0.85 | — | — |
+| Accuracy at night | > 0.80 | — | — |
 
 ## Still owed
 
-- [ ] Real labelled clips, including glasses and dusk (risk R1 — **start now**)
-- [ ] Baseline accuracy on real data (Lab 4)
+- [ ] More labelled clips, including glasses and dusk (risk R1 — **start now**)
+- [x] Baseline accuracy on real data: two people, see `lab11/README.md`
 - [ ] **MobileNetV2 classifier comparison** (Labs 5–6). It ties with EAR at 49 in the
       decision matrix, which is exactly why the comparison must be measured rather
       than argued. EAR is cheap and explainable; the CNN is robust on glasses but

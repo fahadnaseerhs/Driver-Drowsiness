@@ -10,7 +10,7 @@ from interfaces.contracts import BBox, EyeState, FaceResult, validate
 from module_sg2.lab11.landmark_files import read_faces, write_eye_csv, write_face_csv
 from module_sg2.lab11.methods import Method, bad_image
 from module_sg2.lab11.record_clip import schedule
-from module_sg2.lab11.scoring import auc, failures, score
+from module_sg2.lab11.scoring import auc, failures, score, score_events
 
 
 def face(i: int, opening: float = 12.0) -> FaceResult:
@@ -119,6 +119,15 @@ def test_blink_scoring_separates_hits_from_extra_events():
     segs = [{"label": "blink", "start_s": 0.0, "end_s": 3.2, "cues_s": [0.0, 1.6]}]
     s = score(rows_for("OOOObObOOO" + "O" * 22), segs, margin=0.0)["blinks"]
     assert (s["cued"], s["detected"], s["events"]) == (2, 1, 2)
+
+
+def test_event_scoring_counts_found_missed_and_false_events():
+    truth = {"blinks_s": [[0.2, 0.3], [1.0, 1.1]], "slow_blinks_s": [],
+             "long_closures_s": [[2.0, 3.0]], "segments": []}
+    rows = rows_for("OOOObOOOOO" + "OOOOOOObOO" + "CCCCCCCCCCCO" + "CCCCCCCCCCCC")
+    out = score_events(rows, truth)
+    assert out["blinks"] == {"true": 2, "found": 1, "false": 1}     # 1.7 s is too late for 1.1 s
+    assert out["long"] == {"true": 1, "found": 1, "false": 1}
 
 
 def test_failures_report_runs_not_single_frames():

@@ -93,6 +93,48 @@ def score(rows: list[dict], segments: list[dict], margin: float, blink_window: f
     }
 
 
+def score_events(rows: list[dict], truth: dict, late: float = 0.4) -> dict:
+    """Blinks and long closures against events seen in the video, over the whole clip.
+
+    A blink is reported on the frame it completes, so it may come up to ``late`` s after the
+    labelled end. Events inside unclear parts or slow blinks are left out of the count.
+    """
+    blinks = truth["blinks_s"]
+    skip = [(s["start_s"], s["end_s"]) for s in truth["segments"]
+            if s["label"] == "ignore" and s["end_s"] - s["start_s"] > 0.11]
+    skip += [(a, b + late) for a, b in truth["slow_blinks_s"]]
+    events = [r["t"] for r in rows if r["blink"]]
+    hits, used = 0, set()
+    for a, b in blinks:
+        match = next((i for i, t in enumerate(events) if i not in used and a - 0.1 <= t <= b + late),
+                     None)
+        if match is not None:
+            used.add(match)
+            hits += 1
+    false = sum(i not in used and not any(a - 0.1 <= t <= b + 0.1 for a, b in skip)
+                for i, t in enumerate(events))
+
+    runs: list[list[float]] = []                        # closures the method timed: [start, end]
+    for r in rows:
+        if r["closed"] and r["closure_s"] > 0:
+            if runs and runs[-1][2]:
+                runs[-1][1] = r["t"]
+            else:
+                runs.append([r["t"], r["t"], True])
+        elif runs:
+            runs[-1][2] = False
+    long_true = truth["long_closures_s"]
+
+    def overlap(run, seg):
+        return max(0.0, min(run[1], seg[1]) - max(run[0], seg[0]))
+
+    found = sum(any(overlap(r, c) >= 0.6 * (c[1] - c[0]) for r in runs) for c in long_true)
+    false_long = sum(r[1] - r[0] >= 1.0 and not any(overlap(r, c) > 0 for c in long_true)
+                     for r in runs)
+    return {"blinks": {"true": len(blinks), "found": hits, "false": false},
+            "long": {"true": len(long_true), "found": found, "false": false_long}}
+
+
 def failures(rows: list[dict], segments: list[dict], margin: float, min_frames: int = 3) -> list:
     """Runs of at least ``min_frames`` consecutive wrong frames, longest first."""
     out: list[dict] = []

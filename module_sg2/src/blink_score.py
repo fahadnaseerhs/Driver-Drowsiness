@@ -70,9 +70,11 @@ class BlinkScoreDetector:
             import mediapipe as mp
 
             vision = mp.tasks.vision
-            model = str(ensure_model(self.model_path))
+            # Bytes, not a path: once SG-1's Face Mesh has run in this process, MediaPipe on
+            # Windows prefixes the path with its own folder and cannot open the file.
+            model = ensure_model(self.model_path).read_bytes()
             self._net = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
-                base_options=mp.tasks.BaseOptions(model_asset_path=model),
+                base_options=mp.tasks.BaseOptions(model_asset_buffer=model),
                 running_mode=vision.RunningMode.VIDEO, num_faces=1,
                 output_face_blendshapes=True))
         return self._net

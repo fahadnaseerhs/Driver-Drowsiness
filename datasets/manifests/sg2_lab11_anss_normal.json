@@ -1,0 +1,802 @@
+{
+  "name": "sg2_lab11_anss_normal",
+  "split": "test",
+  "created": "2026-12-17",
+  "source": "self-recorded",
+  "notes": "Real webcam video, prompted actions, nothing drawn on the frames. sg2 = the prompt times, sg2_visual = what the eyes really did (used for the results). For sg2, margin_s after each prompt is not scored because the person needs time to react.",
+  "clips": [
+    {
+      "file": "clips/sg2_lab11/anss_normal.mp4",
+      "sha256": "8110c9d85fd51a5c4caf8ae34efe79b25206735f49c30bff5c4dde2e62c36690",
+      "duration_s": 64.0,
+      "subject": "anss",
+      "glasses": false,
+      "lighting": "indoor",
+      "ground_truth": {
+        "eyes_closed_s": [
+          [
+            8.1,
+            8.3
+          ],
+          [
+            8.9,
+            9.2
+          ],
+          [
+            10.3,
+            10.9
+          ],
+          [
+            12.4,
+            12.4
+          ],
+          [
+            20.7,
+            22.6
+          ],
+          [
+            24.0,
+            24.0
+          ],
+          [
+            28.5,
+            28.8
+          ],
+          [
+            36.7,
+            36.7
+          ],
+          [
+            38.6,
+            38.6
+          ],
+          [
+            40.1,
+            40.1
+          ],
+          [
+            48.3,
+            48.8
+          ],
+          [
+            49.2,
+            49.4
+          ],
+          [
+            50.6,
+            50.8
+          ],
+          [
+            52.2,
+            52.4
+          ],
+          [
+            53.8,
+            54.1
+          ],
+          [
+            55.4,
+            55.7
+          ],
+          [
+            56.6,
+            60.4
+          ],
+          [
+            63.2,
+            63.2
+          ]
+        ],
+        "yawn_s": [],
+        "drowsy_episodes_s": [
+          [
+            20.7,
+            22.6
+          ],
+          [
+            56.6,
+            60.4
+          ]
+        ]
+      },
+      "sg2": {
+        "margin_s": 0.8,
+        "segments": [
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 0.0,
+            "end_s": 6.0,
+            "prompt": "LOOK AT THE CAMERA"
+          },
+          {
+            "label": "blink",
+            "condition": "frontal",
+            "start_s": 6.0,
+            "end_s": 14.0,
+            "prompt": "BLINK ONCE AT EACH BEEP",
+            "cues_s": [
+              6.0,
+              7.6,
+              9.2,
+              10.8,
+              12.4
+            ]
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 14.0,
+            "end_s": 18.0,
+            "prompt": "LOOK AT THE CAMERA"
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 18.0,
+            "end_s": 22.0,
+            "prompt": "CLOSE YOUR EYES - open at the beep"
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 22.0,
+            "end_s": 26.0,
+            "prompt": "OPEN - LOOK AT THE CAMERA"
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 26.0,
+            "end_s": 29.0,
+            "prompt": "CLOSE YOUR EYES - open at the beep"
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 29.0,
+            "end_s": 33.0,
+            "prompt": "OPEN - LOOK AT THE CAMERA"
+          },
+          {
+            "label": "open",
+            "condition": "head_turn",
+            "start_s": 33.0,
+            "end_s": 39.0,
+            "prompt": "TURN HEAD SLOWLY LEFT, THEN RIGHT - eyes open"
+          },
+          {
+            "label": "open",
+            "condition": "look_down",
+            "start_s": 39.0,
+            "end_s": 43.0,
+            "prompt": "LOOK DOWN AT THE KEYBOARD - eyes open"
+          },
+          {
+            "label": "open",
+            "condition": "smile",
+            "start_s": 43.0,
+            "end_s": 47.0,
+            "prompt": "BIG SMILE - eyes open"
+          },
+          {
+            "label": "blink",
+            "condition": "frontal",
+            "start_s": 47.0,
+            "end_s": 55.0,
+            "prompt": "BLINK ONCE AT EACH BEEP",
+            "cues_s": [
+              47.0,
+              48.6,
+              50.2,
+              51.8,
+              53.4
+            ]
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 55.0,
+            "end_s": 60.0,
+            "prompt": "CLOSE YOUR EYES - open at the beep"
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 60.0,
+            "end_s": 64.0,
+            "prompt": "OPEN - LOOK AT THE CAMERA"
+          }
+        ]
+      },
+      "sg2_visual": {
+        "how": "Eyes judged open or closed on plain eye close-ups every 0.1 s (label_sheets.py), over the whole clip. 0.1 s around each change and unclear frames are ignored.",
+        "margin_s": 0.0,
+        "segments": [
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 0,
+            "end_s": 8.0
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 8.0,
+            "end_s": 8.099
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 8.099,
+            "end_s": 8.32
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 8.32,
+            "end_s": 8.42
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 8.42,
+            "end_s": 8.8
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 8.8,
+            "end_s": 8.899
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 8.899,
+            "end_s": 9.22
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 9.22,
+            "end_s": 9.32
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 9.32,
+            "end_s": 10.2
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 10.2,
+            "end_s": 10.299
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 10.299,
+            "end_s": 10.92
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 10.92,
+            "end_s": 11.02
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 11.02,
+            "end_s": 12.3
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 12.3,
+            "end_s": 12.399
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 12.399,
+            "end_s": 12.42
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 12.42,
+            "end_s": 12.52
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 12.52,
+            "end_s": 20.6
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 20.6,
+            "end_s": 20.699
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 20.699,
+            "end_s": 22.62
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 22.62,
+            "end_s": 22.72
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 22.72,
+            "end_s": 23.9
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 23.9,
+            "end_s": 23.999
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 23.999,
+            "end_s": 24.02
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 24.02,
+            "end_s": 24.12
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 24.12,
+            "end_s": 28.4
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 28.4,
+            "end_s": 28.499
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 28.499,
+            "end_s": 28.82
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 28.82,
+            "end_s": 28.92
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 28.92,
+            "end_s": 33.9
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 33.9,
+            "end_s": 34.1
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 34.1,
+            "end_s": 35.2
+          },
+          {
+            "label": "open",
+            "condition": "head_turn",
+            "start_s": 35.2,
+            "end_s": 36.6
+          },
+          {
+            "label": "ignore",
+            "condition": "head_turn",
+            "start_s": 36.6,
+            "end_s": 36.699
+          },
+          {
+            "label": "closed",
+            "condition": "head_turn",
+            "start_s": 36.699,
+            "end_s": 36.72
+          },
+          {
+            "label": "ignore",
+            "condition": "head_turn",
+            "start_s": 36.72,
+            "end_s": 36.82
+          },
+          {
+            "label": "open",
+            "condition": "head_turn",
+            "start_s": 36.82,
+            "end_s": 38.5
+          },
+          {
+            "label": "ignore",
+            "condition": "head_turn",
+            "start_s": 38.5,
+            "end_s": 38.599
+          },
+          {
+            "label": "closed",
+            "condition": "head_turn",
+            "start_s": 38.599,
+            "end_s": 38.62
+          },
+          {
+            "label": "ignore",
+            "condition": "head_turn",
+            "start_s": 38.62,
+            "end_s": 38.72
+          },
+          {
+            "label": "open",
+            "condition": "head_turn",
+            "start_s": 38.72,
+            "end_s": 39.65
+          },
+          {
+            "label": "ignore",
+            "condition": "head_turn",
+            "start_s": 39.65,
+            "end_s": 39.75
+          },
+          {
+            "label": "open",
+            "condition": "head_turn",
+            "start_s": 39.75,
+            "end_s": 40.0
+          },
+          {
+            "label": "ignore",
+            "condition": "head_turn",
+            "start_s": 40.0,
+            "end_s": 40.099
+          },
+          {
+            "label": "closed",
+            "condition": "head_turn",
+            "start_s": 40.099,
+            "end_s": 40.12
+          },
+          {
+            "label": "ignore",
+            "condition": "head_turn",
+            "start_s": 40.12,
+            "end_s": 40.22
+          },
+          {
+            "label": "open",
+            "condition": "head_turn",
+            "start_s": 40.22,
+            "end_s": 40.4
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 40.4,
+            "end_s": 40.9
+          },
+          {
+            "label": "open",
+            "condition": "look_down",
+            "start_s": 40.9,
+            "end_s": 43.4
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 43.4,
+            "end_s": 44.9
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 44.9,
+            "end_s": 45.5
+          },
+          {
+            "label": "open",
+            "condition": "smile",
+            "start_s": 45.5,
+            "end_s": 48.1
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 48.1,
+            "end_s": 48.2
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 48.2,
+            "end_s": 48.299
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 48.299,
+            "end_s": 48.82
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 48.82,
+            "end_s": 48.92
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 48.92,
+            "end_s": 49.1
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 49.1,
+            "end_s": 49.199
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 49.199,
+            "end_s": 49.42
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 49.42,
+            "end_s": 49.52
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 49.52,
+            "end_s": 50.5
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 50.5,
+            "end_s": 50.599
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 50.599,
+            "end_s": 50.82
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 50.82,
+            "end_s": 50.92
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 50.92,
+            "end_s": 52.1
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 52.1,
+            "end_s": 52.199
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 52.199,
+            "end_s": 52.42
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 52.42,
+            "end_s": 52.52
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 52.52,
+            "end_s": 53.7
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 53.7,
+            "end_s": 53.799
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 53.799,
+            "end_s": 54.12
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 54.12,
+            "end_s": 54.22
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 54.22,
+            "end_s": 55.3
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 55.3,
+            "end_s": 55.399
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 55.399,
+            "end_s": 55.72
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 55.72,
+            "end_s": 55.82
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 55.82,
+            "end_s": 56.5
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 56.5,
+            "end_s": 56.599
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 56.599,
+            "end_s": 60.42
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 60.42,
+            "end_s": 60.52
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 60.52,
+            "end_s": 63.1
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 63.1,
+            "end_s": 63.199
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 63.199,
+            "end_s": 63.22
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 63.22,
+            "end_s": 63.32
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 63.32,
+            "end_s": 64.0
+          }
+        ],
+        "blinks_s": [
+          [
+            8.1,
+            8.3
+          ],
+          [
+            8.9,
+            9.2
+          ],
+          [
+            12.4,
+            12.4
+          ],
+          [
+            24.0,
+            24.0
+          ],
+          [
+            28.5,
+            28.8
+          ],
+          [
+            36.7,
+            36.7
+          ],
+          [
+            38.6,
+            38.6
+          ],
+          [
+            40.1,
+            40.1
+          ],
+          [
+            49.2,
+            49.4
+          ],
+          [
+            50.6,
+            50.8
+          ],
+          [
+            52.2,
+            52.4
+          ],
+          [
+            53.8,
+            54.1
+          ],
+          [
+            55.4,
+            55.7
+          ],
+          [
+            63.2,
+            63.2
+          ]
+        ],
+        "slow_blinks_s": [
+          [
+            10.3,
+            10.9
+          ],
+          [
+            48.3,
+            48.8
+          ]
+        ],
+        "long_closures_s": [
+          [
+            20.7,
+            22.6
+          ],
+          [
+            56.6,
+            60.4
+          ]
+        ]
+      }
+    }
+  ]
+}

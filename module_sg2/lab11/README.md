@@ -3,9 +3,9 @@
 **Team** G2-D1, Driver Drowsiness Monitoring. **Sub-group** SG-2: Anss Ahmad (457506),
 Abdul Sammi Khan (455712).
 
-**Status:** the module, the menu program, three methods, speed and memory are done on real
-video. **The final accuracy table still needs the prompted test clip** (one command, about
-65 seconds, see [Record the test clip](#record-the-test-clip)).
+**Status:** done on real video, with two people and three methods. On the test clips the
+learned blink score (method 2) was the most accurate, with a frame F1 of **0.99** against
+**0.92** for EAR. Not covered yet: glasses, night, and the Jetson.
 
 ## Purpose
 
@@ -34,8 +34,8 @@ It asks two questions:
 
 | Which algorithm? | Which input? |
 |---|---|
-| 1. MediaPipe Face Mesh + EAR (**primary**) | 1. Live camera |
-| 2. MediaPipe learned blink score | 2. Recorded video |
+| 1. MediaPipe Face Mesh + EAR (**backup**, and for SG-1 files) | 1. Live camera |
+| 2. MediaPipe learned blink score (**primary**) | 2. Recorded video |
 | 3. dlib 68 landmarks + EAR | 3. CSV / JSON landmark file from SG-1 |
 
 The same without questions:
@@ -86,8 +86,10 @@ Committed real output that SG-4 can use now, in `module_sg2/results/lab11/for_sg
 |---|---|
 | `midterm_video_eye.json` / `.csv` | 601 frames, 30 s: blinks, three long closures, head turn, 81 frames without a face |
 | `live_webcam_eye.json` / `.csv` | 362 live webcam frames, 12 s, eyes open throughout |
+| `anss_test_clip_eye.json` / `.csv` | 1920 frames, 64 s, method 2: blinks, long closures, head turn, looking down, smile |
+| `sammi_test_clip_eye.json` / `.csv` | the same actions, second person |
 
-Both were read by SG-4's `TemporalAnalyser` with 0 contract violations.
+All were read by SG-4's `TemporalAnalyser` with 0 contract violations.
 
 **Bad input.** Nothing raises. Every case returns `valid=False`, `eye_state=UNKNOWN`,
 `closure_duration_s=0` and a reason, so a missing face is never reported as closed eyes.
@@ -108,15 +110,25 @@ A file that is not a landmark file is refused with a message naming the missing 
 
 | Data | Source | Size | Conditions | Used for |
 |---|---|---|---|---|
-| Midterm video | own webcam recording | 30 s, 601 frames, 1280x720 | one person, indoor light, no glasses, head turn, leaves the frame | setting thresholds, speed, memory |
-| Prompted test clip | own webcam, `record_clip.py` | about 64 s each | 10 prompted blinks, 3 long closures, head turn, looking down, smile | **final accuracy** |
+| Midterm video | own webcam recording | 30 s, 601 frames, 1280x720 | one person, indoor light, no glasses, head turn, leaves the frame | setting thresholds |
+| Prompted test clips | own webcam, `record_clip.py` | 2 x 64 s, 3840 frames, 1280x720 at 30 FPS | two people, indoor light, no glasses, other people in the background; blinks, long closures, head turn, looking down, smile | **final accuracy, speed, memory** |
 
 The midterm video cannot be used for a fair accuracy figure. The demo had already drawn the
 EAR method's eye outline and the red alert banner onto the saved frames. That is why
-`record_clip.py` saves the raw camera picture and takes its labels from the on-screen prompts.
-No algorithm influences those labels.
+`record_clip.py` saves the raw camera picture.
 
-### Record the test clip
+**Labels.** The first plan was to use the on-screen prompt times as labels. Checking the video
+showed that this was wrong: both people reacted late several times (up to about 2.7 s) and
+sometimes opened their eyes early. The labels were therefore corrected from what the eyes
+really did, using plain close-ups every 0.1 s with no algorithm output on them
+(`label_sheets.py`). 0.1 s around each change and the unclear frames are not scored.
+
+- The correction was made after a first scoring run. No threshold was changed because of it.
+- Both label sets are kept in the manifests (`sg2` and `sg2_visual`), and scores for both are
+  in the results. The order of the methods is the same with either.
+- The corrected labels have been through one pass only. A second person should still check them.
+
+### Record another test clip
 
 ```powershell
 .venv\Scripts\python.exe module_sg2\lab11\record_clip.py --subject anss
@@ -142,15 +154,55 @@ thresholds for 2 and 3 were set on the midterm video. The EAR threshold was alre
 
 ## Task 4: results
 
-### Speed and memory (final)
+All numbers: [`../results/lab11/results.md`](../results/lab11/results.md). Thresholds were fixed
+before the test clips were recorded.
 
-Measured on the midterm video, 571 timed frames. Intel Core i9-10885H, 32 GB RAM, no GPU used.
+### Accuracy per frame (test clips, CLOSED is the positive class)
+
+| Method | Precision | Recall | F1 | Accuracy | AUC (worst clip) | F1 Anss / Sammi |
+|---|---|---|---|---|---|---|
+| 1. Face Mesh + EAR | 0.85 | 1.00 | **0.92** | 0.97 | 1.00 | 0.94 / 0.91 |
+| 2. Blink score | 0.99 | 1.00 | **0.99** | 1.00 | 1.00 | 0.99 / 1.00 |
+| 3. dlib + EAR | 0.38 | 1.00 | **0.56** | 0.70 | 1.00 | 0.66 / 0.50 |
+
+Values are rounded: method 1 missed 2 closed frames of 677 and method 2 missed 1.
+Scored against the uncorrected prompt times, F1 is 0.72, 0.76 and 0.50.
+
+### Blinks and long closures (test clips)
+
+| Method | Blinks found | False blinks | Long closures (1 s or more) found | False long closures |
+|---|---|---|---|---|
+| 1. Face Mesh + EAR | 22 of 24 | 0 | 6 of 6 | 1 |
+| 2. Blink score | 24 of 24 | 0 | 6 of 6 | 0 |
+| 3. dlib + EAR | 10 of 24 | 5 | 6 of 6 | 8 |
+
+### Open eyes wrongly called CLOSED
+
+| Method | Facing the camera | Head turned | Looking down | Smiling |
+|---|---|---|---|---|
+| 1. Face Mesh + EAR | 1 % | 1 % | **18 %** | **41 %** |
+| 2. Blink score | 0 % | 1 % | 0 % | 0 % |
+| 3. dlib + EAR | 31 % | 23 % | 100 % | 100 % |
+
+### Why EAR lost: mostly its threshold
+
+Near EAR 0.17 instead of 0.21, method 1 would also reach about 0.99 on these clips, and dlib
+would reach 0.95 near 0.17 instead of 0.29. So the landmarks do separate open from closed. The
+fixed thresholds did not carry over to new recordings. The blink score stayed at 0.99 or above
+for every limit from 0.45 to 0.65, so it depends much less on careful tuning.
+
+We did **not** change a threshold after seeing this. Choosing it on the test clips would make
+the test unfair. Testing 0.17 needs a new recording.
+
+### Speed and memory
+
+Measured on the test clips, 3780 timed frames. Intel Core i9-10885H, 32 GB RAM, no GPU used.
 
 | Method | Mean ms | Median ms | p95 ms | FPS | Memory added by the method | Process peak |
 |---|---|---|---|---|---|---|
-| MediaPipe Face Mesh + EAR | 7.9 | 7.6 | 9.8 | 127 | 92 MB | 206 MB |
-| MediaPipe learned blink score | 21.1 | 20.7 | 34.9 | 47 | 106 MB | 221 MB |
-| dlib 68 landmarks + EAR | 23.2 | 23.2 | 26.7 | 43 | 91 MB | 206 MB |
+| 1. Face Mesh + EAR | 7.6 | 7.6 | 8.7 | 131 | 91 MB | 206 MB |
+| 2. Blink score | 19.4 | 18.4 | 26.2 | 52 | 104 MB | 220 MB |
+| 3. dlib + EAR | 25.2 | 24.8 | 28.9 | 40 | 93 MB | 208 MB |
 
 ### Accuracy on the tuning video (not a fair test)
 
@@ -161,13 +213,8 @@ Measured on the midterm video, 571 timed frames. Intel Core i9-10885H, 32 GB RAM
 | dlib 68 landmarks + EAR | 0.77 | 0.66 | **0.71** | 0.84 | 0.93 |
 
 Do not quote this table as the result. Thresholds were set on this same video, the EAR
-drawing is on the frames, and unclear frames were left out. It does show one useful thing:
-dlib is weaker even with its own threshold. Full table:
+drawing is on the frames, and unclear frames were left out. Full table:
 [`../results/lab11/tuning_clip/results.md`](../results/lab11/tuning_clip/results.md).
-
-### Final accuracy
-
-Not measured yet. It appears in `module_sg2/results/lab11/results.md` after the steps above.
 
 ### What each metric tells and hides
 
@@ -178,7 +225,7 @@ Not measured yet. It appears in `module_sg2/results/lab11/results.md` after the 
 | F1 | balance of the two | which of the two is the problem |
 | Accuracy | all correct frames | looks high even for a poor method, because eyes are mostly open |
 | AUC | how well the signal separates open from closed at any threshold | whether the chosen threshold is good |
-| Cued blinks found | events, not frames | natural blinks between the prompts |
+| Blinks and long closures found | events, not frames | how exact their start and end are |
 | Mean latency | average cost per frame | slow frames, so p95 is listed too |
 | FPS | 1000 / mean latency | camera limit of 30 FPS and the speed on the Jetson |
 | Memory | extra RAM for the method | GPU memory, which is not used here |
@@ -194,7 +241,22 @@ Not measured yet. It appears in `module_sg2/results/lab11/results.md` after the 
 | Webcam frames were black | privacy shutter closed | the recorder checks brightness and refuses a black clip |
 | Midterm video unusable for a fair comparison | overlay saved into the frames | `record_clip.py` saves raw frames |
 | dlib never reported CLOSED (0 blinks in 30 s) | it used MediaPipe's threshold of 0.21 | own threshold 0.29 in the Lab 11 program, set on the tuning video. The midterm demo (`--algo backup`) still has 0.21 |
+| Method 2 could not open its model after method 1 had run in the same program | MediaPipe on Windows puts its own folder in front of the file path | the model is read by us and passed as bytes |
+| Prompt times were wrong as labels | people reacted late | labels corrected from the video, see Task 1 |
 | SG-1 file has no blink scores | not part of the V1 `FaceResult` | method 2 returns `no_eye_score` and says to use method 1 |
+
+### Where the module is wrong (test clips)
+
+| Clip, time | What happens | Why | What we would change |
+|---|---|---|---|
+| Sammi, 45.8 to 48.2 s | Method 1 reports CLOSED for 2.4 s while the driver smiles. This is the false long closure | A smile pushes the lower lid up. EAR drops to 0.19, under the 0.21 limit, although the pupils are visible | use method 2, or test a lower EAR limit on new clips |
+| Anss, 41.1 to 42.0 s | Method 1 reports CLOSED while the driver looks down | The upper lid follows the gaze, EAR drops to 0.21 | use method 2, or combine with head pitch from SG-1 |
+| Sammi, 2.6 to 8.3 s | Method 3 reports CLOSED for 5.6 s with open eyes facing the camera | Sammi's open eyes give a dlib EAR of about 0.27, under the limit of 0.29 that was set on the midterm video | one fixed limit per landmark model is not enough, calibrate per driver |
+| Both, smiling | Method 3 is wrong on every frame | same two reasons together | do not use dlib here |
+
+Method 2 had no error lasting 3 frames or longer on these clips. Its remaining errors are
+7 open frames called CLOSED (4 facing the camera, 3 with the head turned) and 1 closed frame
+called OPEN.
 
 ### Where the module is wrong (midterm video)
 
@@ -207,32 +269,39 @@ Not measured yet. It appears in `module_sg2/results/lab11/results.md` after the 
 
 ## Task 6: decision
 
-**Primary: method 1, MediaPipe Face Mesh + EAR.**
+**Primary: method 2, the learned blink score.** Before the test we wrote down that we would
+switch to it if it had a clearly higher F1, or far fewer false closures when looking down or
+smiling. Both happened:
 
-- It is about 3 times faster than the other two on the same frames.
-- SG-1 already computes these landmarks, so SG-2 adds only about 0.01 ms per frame.
-- It works directly on SG-1's files. The other two need pixels or extra columns.
-- The rule can be explained and checked by hand.
+- F1 0.99 against 0.92, and all 24 blinks found against 22.
+- No false closures when looking down or smiling, against 18 % and 41 %. A false long closure
+  would set off an alarm for a driver who is awake.
+- It depends less on the exact threshold.
+- It is 2.6 times slower, but 19.4 ms still fits the 33 ms between frames on this laptop.
 
-**Backup: method 2, the blink score.** It does not depend on the EAR rule. dlib is kept only
-for comparison.
+**Backup: method 1, EAR.** It is the fastest, it can be checked by hand, and it is the only one
+that works on SG-1's current landmark files. dlib is kept only for comparison.
 
-This choice rests on speed and fit. The accuracy part is provisional until the test clip is
-scored. **We would switch to method 2** if it had a clearly higher F1 on the test clip, or
-far fewer false closures when looking down or smiling, since 21 ms still fits a 33 ms frame
-on this laptop.
+**What this means for the full pipeline.** SG-1's `FaceResult` carries no blink score, so the
+integrated system still uses EAR today. To use method 2 there without running two face
+networks, SG-1 would have to use MediaPipe Face Landmarker and pass on the two scores. That is
+a change to the shared contract, so it needs the whole team's agreement.
 
 **Jetson Orin Nano bottleneck: the face landmark network, not SG-2.** On the laptop it takes
 almost all of the time. SG-1's on-device test (`embedded_sg6/JETSON_NOTES.md`) measured SG-2
 to SG-5 together at 0.2 ms per frame. MediaPipe is not installed on the board yet, and its
-speed there is unknown. Options if it is too slow: smaller input image, or a landmark model
+speed there is unknown, for method 1 and method 2 alike. Options if it is too slow: smaller input image, or a landmark model
 through TensorRT on the GPU.
 
 ## Limits
 
-- One person so far, indoors, no glasses, no night footage.
-- One fixed EAR threshold. People with narrow eyes may need their own.
-- Looking down lowers the EAR and can look like closed eyes. The test clip measures this.
+- Two people, 128 s in total, one room, no glasses, no night footage. The differences between
+  methods are clear, but the exact percentages would move with more people.
+- The thresholds come from the midterm video, which shows one person. Anyone who is in both that
+  video and a test clip is not fully new to the module.
+- The smile and looking-down figures come from a few seconds per person.
+- The corrected labels still need a check by a second person.
+- One fixed EAR threshold does not suit everyone.
 - Nothing from SG-2 with real landmarks has been timed on the Jetson.
 
 ## Sources
