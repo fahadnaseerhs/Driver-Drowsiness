@@ -1,0 +1,1492 @@
+{
+ "env": {
+  "cpu": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+  "ram_gb": 32,
+  "python": "3.11.9",
+  "os": "Windows 10.0.26200"
+ },
+ "warning": "",
+ "results": {
+  "ear": {
+   "name": "MediaPipe Face Mesh + EAR",
+   "pooled": {
+    "closed_frames": {
+     "tp": 675,
+     "fp": 115,
+     "fn": 2,
+     "tn": 2764,
+     "precision": 0.8544303797468354,
+     "recall": 0.9970457902511078,
+     "f1": 0.9202453987730062,
+     "accuracy": 0.9670978627671541
+    },
+    "auc_min": 0.9998112522000916,
+    "face_found": 1.0,
+    "blinks": {
+     "true": 24,
+     "found": 22,
+     "false": 0,
+     "precision": 1.0,
+     "recall": 0.9166666666666666,
+     "f1": 0.9565217391304348
+    },
+    "long": {
+     "true": 6,
+     "found": 6,
+     "false": 1,
+     "precision": 0.8571428571428571,
+     "recall": 1.0,
+     "f1": 0.9230769230769231
+    }
+   },
+   "clips": [
+    {
+     "closed_frames": {
+      "precision": 0.8888888888888888,
+      "recall": 0.9929078014184397,
+      "f1": 0.9380234505862647,
+      "tp": 280,
+      "fp": 35,
+      "fn": 2,
+      "tn": 1468,
+      "accuracy": 0.9792717086834734
+     },
+     "auc": 0.9998112522000916,
+     "face_found": 1.0,
+     "closures": [
+      {
+       "start_s": 8.099,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 8.899,
+       "prompted_s": 0.3210000000000015,
+       "measured_s": 0.4
+      },
+      {
+       "start_s": 10.299,
+       "prompted_s": 0.6210000000000004,
+       "measured_s": 0.6667
+      },
+      {
+       "start_s": 12.399,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 20.699,
+       "prompted_s": 1.9209999999999994,
+       "measured_s": 2.1
+      },
+      {
+       "start_s": 23.999,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0667
+      },
+      {
+       "start_s": 28.499,
+       "prompted_s": 0.3210000000000015,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 36.699,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0
+      },
+      {
+       "start_s": 38.599,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 40.099,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 48.299,
+       "prompted_s": 0.5210000000000008,
+       "measured_s": 0.6333
+      },
+      {
+       "start_s": 49.199,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 50.599,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 52.199,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2
+      },
+      {
+       "start_s": 53.799,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.3667
+      },
+      {
+       "start_s": 55.399,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.4333
+      },
+      {
+       "start_s": 56.599,
+       "prompted_s": 3.821000000000005,
+       "measured_s": 3.9
+      },
+      {
+       "start_s": 63.199,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      }
+     ],
+     "closures_detected": 17,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.006568144499178982,
+       "face_lost": 0.0,
+       "frames": 1218
+      },
+      "head_turn": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 132
+      },
+      "look_down": {
+       "false_closed": 0.36,
+       "face_lost": 0.0,
+       "frames": 75
+      },
+      "smile": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 78
+      }
+     }
+    },
+    {
+     "closed_frames": {
+      "precision": 0.8315789473684211,
+      "recall": 1.0,
+      "f1": 0.9080459770114943,
+      "tp": 395,
+      "fp": 80,
+      "fn": 0,
+      "tn": 1296,
+      "accuracy": 0.9548277809147374
+     },
+     "auc": 1.0,
+     "face_found": 1.0,
+     "closures": [
+      {
+       "start_s": 8.399,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 9.499,
+       "prompted_s": 0.32099999999999973,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 10.999,
+       "prompted_s": 0.4209999999999994,
+       "measured_s": 0.4667
+      },
+      {
+       "start_s": 12.799,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 0.2667
+      },
+      {
+       "start_s": 14.499,
+       "prompted_s": 0.12099999999999866,
+       "measured_s": 0.1333
+      },
+      {
+       "start_s": 19.199,
+       "prompted_s": 3.320999999999998,
+       "measured_s": 3.3333
+      },
+      {
+       "start_s": 22.999,
+       "prompted_s": 0.9210000000000029,
+       "measured_s": 1.0
+      },
+      {
+       "start_s": 27.099,
+       "prompted_s": 2.4209999999999994,
+       "measured_s": 2.4667
+      },
+      {
+       "start_s": 48.999,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.3667
+      },
+      {
+       "start_s": 50.499,
+       "prompted_s": 0.22099999999999653,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 52.099,
+       "prompted_s": 0.12100000000000222,
+       "measured_s": 0.2
+      },
+      {
+       "start_s": 53.599,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 54.999,
+       "prompted_s": 0.4209999999999994,
+       "measured_s": 0.4667
+      },
+      {
+       "start_s": 56.999,
+       "prompted_s": 3.7209999999999965,
+       "measured_s": 3.8
+      }
+     ],
+     "closures_detected": 14,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.009242144177449169,
+       "face_lost": 0.0,
+       "frames": 1082
+      },
+      "head_turn": {
+       "false_closed": 0.022222222222222223,
+       "face_lost": 0.0,
+       "frames": 135
+      },
+      "look_down": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 75
+      },
+      "smile": {
+       "false_closed": 0.7976190476190477,
+       "face_lost": 0.0,
+       "frames": 84
+      }
+     }
+    }
+   ],
+   "events": [
+    {
+     "blinks": {
+      "true": 14,
+      "found": 13,
+      "false": 0
+     },
+     "long": {
+      "true": 2,
+      "found": 2,
+      "false": 0
+     }
+    },
+    {
+     "blinks": {
+      "true": 10,
+      "found": 9,
+      "false": 0
+     },
+     "long": {
+      "true": 4,
+      "found": 4,
+      "false": 1
+     }
+    }
+   ],
+   "sweep": [
+    [
+     0.13,
+     0.9910846953937593
+    ],
+    [
+     0.15,
+     0.992603550295858
+    ],
+    [
+     0.17,
+     0.9875457875457876
+    ],
+    [
+     0.19,
+     0.9796806966618288
+    ],
+    [
+     0.21,
+     0.9292096219931272
+    ],
+    [
+     0.23,
+     0.8896189224704336
+    ],
+    [
+     0.25,
+     0.7164021164021164
+    ]
+   ],
+   "prompt_f1": 0.7211009174311926,
+   "failures": [
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "smile",
+     "start_s": 45.77,
+     "end_s": 47.97,
+     "frames": 67,
+     "mid_frame": 1406,
+     "mean_signal": 0.191
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "look_down",
+     "start_s": 41.1,
+     "end_s": 41.97,
+     "frames": 27,
+     "mid_frame": 1246,
+     "mean_signal": 0.207
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 48.0,
+     "end_s": 48.23,
+     "frames": 8,
+     "mid_frame": 1444,
+     "mean_signal": 0.211
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "head_turn",
+     "start_s": 36.0,
+     "end_s": 36.07,
+     "frames": 3,
+     "mid_frame": 1081,
+     "mean_signal": 0.217
+    }
+   ],
+   "speed": {
+    "mean": 7.607911269791965,
+    "median": 7.565899999462999,
+    "p95": 8.674199998495169,
+    "frames": 3780,
+    "added_mb": 90.66496000000001,
+    "peak_mb": 206.35648
+   }
+  },
+  "blink": {
+   "name": "MediaPipe learned blink score",
+   "pooled": {
+    "closed_frames": {
+     "tp": 676,
+     "fp": 7,
+     "fn": 1,
+     "tn": 2872,
+     "precision": 0.9897510980966325,
+     "recall": 0.9985228951255539,
+     "f1": 0.9941176470588236,
+     "accuracy": 0.9977502812148481
+    },
+    "auc_min": 0.9999032667525469,
+    "face_found": 1.0,
+    "blinks": {
+     "true": 24,
+     "found": 24,
+     "false": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "long": {
+     "true": 6,
+     "found": 6,
+     "false": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "clips": [
+    {
+     "closed_frames": {
+      "precision": 0.9790940766550522,
+      "recall": 0.9964539007092199,
+      "f1": 0.9876977152899824,
+      "tp": 281,
+      "fp": 6,
+      "fn": 1,
+      "tn": 1497,
+      "accuracy": 0.996078431372549
+     },
+     "auc": 0.9999032667525469,
+     "face_found": 1.0,
+     "closures": [
+      {
+       "start_s": 8.099,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 8.899,
+       "prompted_s": 0.3210000000000015,
+       "measured_s": 0.4
+      },
+      {
+       "start_s": 10.299,
+       "prompted_s": 0.6210000000000004,
+       "measured_s": 0.6667
+      },
+      {
+       "start_s": 12.399,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 20.699,
+       "prompted_s": 1.9209999999999994,
+       "measured_s": 2.1
+      },
+      {
+       "start_s": 23.999,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 28.499,
+       "prompted_s": 0.3210000000000015,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 36.699,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 38.599,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 40.099,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 48.299,
+       "prompted_s": 0.5210000000000008,
+       "measured_s": 0.6333
+      },
+      {
+       "start_s": 49.199,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 50.599,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 52.199,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2
+      },
+      {
+       "start_s": 53.799,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.3667
+      },
+      {
+       "start_s": 55.399,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.4333
+      },
+      {
+       "start_s": 56.599,
+       "prompted_s": 3.821000000000005,
+       "measured_s": 3.9
+      },
+      {
+       "start_s": 63.199,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      }
+     ],
+     "closures_detected": 18,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.003284072249589491,
+       "face_lost": 0.0,
+       "frames": 1218
+      },
+      "head_turn": {
+       "false_closed": 0.015151515151515152,
+       "face_lost": 0.0,
+       "frames": 132
+      },
+      "look_down": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 75
+      },
+      "smile": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 78
+      }
+     }
+    },
+    {
+     "closed_frames": {
+      "precision": 0.9974747474747475,
+      "recall": 1.0,
+      "f1": 0.9987357774968394,
+      "tp": 395,
+      "fp": 1,
+      "fn": 0,
+      "tn": 1375,
+      "accuracy": 0.9994353472614342
+     },
+     "auc": 1.0,
+     "face_found": 1.0,
+     "closures": [
+      {
+       "start_s": 8.399,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 9.499,
+       "prompted_s": 0.32099999999999973,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 10.999,
+       "prompted_s": 0.4209999999999994,
+       "measured_s": 0.4667
+      },
+      {
+       "start_s": 12.799,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 0.2667
+      },
+      {
+       "start_s": 14.499,
+       "prompted_s": 0.12099999999999866,
+       "measured_s": 0.1333
+      },
+      {
+       "start_s": 19.199,
+       "prompted_s": 3.320999999999998,
+       "measured_s": 3.3333
+      },
+      {
+       "start_s": 22.999,
+       "prompted_s": 0.9210000000000029,
+       "measured_s": 1.0
+      },
+      {
+       "start_s": 27.099,
+       "prompted_s": 2.4209999999999994,
+       "measured_s": 2.4667
+      },
+      {
+       "start_s": 48.999,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.3667
+      },
+      {
+       "start_s": 50.499,
+       "prompted_s": 0.22099999999999653,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 52.099,
+       "prompted_s": 0.12100000000000222,
+       "measured_s": 0.2
+      },
+      {
+       "start_s": 53.599,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 54.999,
+       "prompted_s": 0.4209999999999994,
+       "measured_s": 0.4667
+      },
+      {
+       "start_s": 56.999,
+       "prompted_s": 3.7209999999999965,
+       "measured_s": 3.8
+      }
+     ],
+     "closures_detected": 14,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 1082
+      },
+      "head_turn": {
+       "false_closed": 0.007407407407407408,
+       "face_lost": 0.0,
+       "frames": 135
+      },
+      "look_down": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 75
+      },
+      "smile": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 84
+      }
+     }
+    }
+   ],
+   "events": [
+    {
+     "blinks": {
+      "true": 14,
+      "found": 14,
+      "false": 0
+     },
+     "long": {
+      "true": 2,
+      "found": 2,
+      "false": 0
+     }
+    },
+    {
+     "blinks": {
+      "true": 10,
+      "found": 10,
+      "false": 0
+     },
+     "long": {
+      "true": 4,
+      "found": 4,
+      "false": 0
+     }
+    }
+   ],
+   "sweep": [
+    [
+     0.45,
+     0.9910714285714286
+    ],
+    [
+     0.5,
+     0.9925816023738873
+    ],
+    [
+     0.55,
+     0.9948186528497409
+    ],
+    [
+     0.6,
+     0.9977859778597786
+    ],
+    [
+     0.65,
+     0.9933872152828802
+    ],
+    [
+     0.7,
+     0.9748020158387329
+    ],
+    [
+     0.75,
+     0.929945054945055
+    ]
+   ],
+   "prompt_f1": 0.7623666343355965,
+   "failures": [],
+   "speed": {
+    "mean": 19.3686654498061,
+    "median": 18.395899998722598,
+    "p95": 26.16459999990184,
+    "frames": 3780,
+    "added_mb": 103.923712,
+    "peak_mb": 219.734016
+   }
+  },
+  "dlib": {
+   "name": "dlib 68 landmarks + EAR",
+   "pooled": {
+    "closed_frames": {
+     "tp": 675,
+     "fp": 1080,
+     "fn": 2,
+     "tn": 1798,
+     "precision": 0.38461538461538464,
+     "recall": 0.9970457902511078,
+     "f1": 0.5550986842105263,
+     "accuracy": 0.6956399437412095
+    },
+    "auc_min": 0.9979756798459818,
+    "face_found": 0.9997176736307172,
+    "blinks": {
+     "true": 24,
+     "found": 10,
+     "false": 5,
+     "precision": 0.6666666666666666,
+     "recall": 0.4166666666666667,
+     "f1": 0.5128205128205128
+    },
+    "long": {
+     "true": 6,
+     "found": 6,
+     "false": 8,
+     "precision": 0.42857142857142855,
+     "recall": 1.0,
+     "f1": 0.6
+    }
+   },
+   "clips": [
+    {
+     "closed_frames": {
+      "precision": 0.49557522123893805,
+      "recall": 0.9929078014184397,
+      "f1": 0.6611570247933884,
+      "tp": 280,
+      "fp": 285,
+      "fn": 2,
+      "tn": 1218,
+      "accuracy": 0.8392156862745098
+     },
+     "auc": 0.9979756798459818,
+     "face_found": 1.0,
+     "closures": [
+      {
+       "start_s": 8.099,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 8.899,
+       "prompted_s": 0.3210000000000015,
+       "measured_s": 0.4
+      },
+      {
+       "start_s": 10.299,
+       "prompted_s": 0.6210000000000004,
+       "measured_s": 0.6667
+      },
+      {
+       "start_s": 12.399,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 20.699,
+       "prompted_s": 1.9209999999999994,
+       "measured_s": 2.1
+      },
+      {
+       "start_s": 23.999,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.1
+      },
+      {
+       "start_s": 28.499,
+       "prompted_s": 0.3210000000000015,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 36.699,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0
+      },
+      {
+       "start_s": 38.599,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0
+      },
+      {
+       "start_s": 40.099,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 0.0333
+      },
+      {
+       "start_s": 48.299,
+       "prompted_s": 0.5210000000000008,
+       "measured_s": 4.0333
+      },
+      {
+       "start_s": 49.199,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 50.599,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 52.199,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2333
+      },
+      {
+       "start_s": 53.799,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.4
+      },
+      {
+       "start_s": 55.399,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.4667
+      },
+      {
+       "start_s": 56.599,
+       "prompted_s": 3.821000000000005,
+       "measured_s": 5.1667
+      },
+      {
+       "start_s": 63.199,
+       "prompted_s": 0.021000000000000796,
+       "measured_s": 1.8667
+      }
+     ],
+     "closures_detected": 16,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.10837438423645321,
+       "face_lost": 0.0,
+       "frames": 1218
+      },
+      "head_turn": {
+       "false_closed": 0.0,
+       "face_lost": 0.0,
+       "frames": 132
+      },
+      "look_down": {
+       "false_closed": 1.0,
+       "face_lost": 0.0,
+       "frames": 75
+      },
+      "smile": {
+       "false_closed": 1.0,
+       "face_lost": 0.0,
+       "frames": 78
+      }
+     }
+    },
+    {
+     "closed_frames": {
+      "precision": 0.3319327731092437,
+      "recall": 1.0,
+      "f1": 0.49842271293375395,
+      "tp": 395,
+      "fp": 795,
+      "fn": 0,
+      "tn": 580,
+      "accuracy": 0.5508474576271186
+     },
+     "auc": 0.9983281933256617,
+     "face_found": 0.9994353472614342,
+     "closures": [
+      {
+       "start_s": 8.399,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 6.0
+      },
+      {
+       "start_s": 9.499,
+       "prompted_s": 0.32099999999999973,
+       "measured_s": 7.2
+      },
+      {
+       "start_s": 10.999,
+       "prompted_s": 0.4209999999999994,
+       "measured_s": 8.8
+      },
+      {
+       "start_s": 12.799,
+       "prompted_s": 0.22100000000000009,
+       "measured_s": 0.2667
+      },
+      {
+       "start_s": 14.499,
+       "prompted_s": 0.12099999999999866,
+       "measured_s": 1.8667
+      },
+      {
+       "start_s": 19.199,
+       "prompted_s": 3.320999999999998,
+       "measured_s": 7.1
+      },
+      {
+       "start_s": 22.999,
+       "prompted_s": 0.9210000000000029,
+       "measured_s": 1.0
+      },
+      {
+       "start_s": 27.099,
+       "prompted_s": 2.4209999999999994,
+       "measured_s": 2.6
+      },
+      {
+       "start_s": 48.999,
+       "prompted_s": 0.32099999999999795,
+       "measured_s": 0.3667
+      },
+      {
+       "start_s": 50.499,
+       "prompted_s": 0.22099999999999653,
+       "measured_s": 0.3333
+      },
+      {
+       "start_s": 52.099,
+       "prompted_s": 0.12100000000000222,
+       "measured_s": 0.2
+      },
+      {
+       "start_s": 53.599,
+       "prompted_s": 0.22100000000000364,
+       "measured_s": 0.2667
+      },
+      {
+       "start_s": 54.999,
+       "prompted_s": 0.4209999999999994,
+       "measured_s": 0.4667
+      },
+      {
+       "start_s": 56.999,
+       "prompted_s": 3.7209999999999965,
+       "measured_s": 3.8
+      }
+     ],
+     "closures_detected": 14,
+     "blinks": {
+      "cued": 0,
+      "detected": 0,
+      "events": 0,
+      "recall": null,
+      "precision": null
+     },
+     "by_condition": {
+      "frontal": {
+       "false_closed": 0.5304990757855823,
+       "face_lost": 0.0,
+       "frames": 1082
+      },
+      "head_turn": {
+       "false_closed": 0.4626865671641791,
+       "face_lost": 0.007407407407407408,
+       "frames": 135
+      },
+      "look_down": {
+       "false_closed": 1.0,
+       "face_lost": 0.0,
+       "frames": 75
+      },
+      "smile": {
+       "false_closed": 1.0,
+       "face_lost": 0.0,
+       "frames": 84
+      }
+     }
+    }
+   ],
+   "events": [
+    {
+     "blinks": {
+      "true": 14,
+      "found": 8,
+      "false": 0
+     },
+     "long": {
+      "true": 2,
+      "found": 2,
+      "false": 3
+     }
+    },
+    {
+     "blinks": {
+      "true": 10,
+      "found": 2,
+      "false": 5
+     },
+     "long": {
+      "true": 4,
+      "found": 4,
+      "false": 5
+     }
+    }
+   ],
+   "sweep": [
+    [
+     0.13,
+     0.8907014681892332
+    ],
+    [
+     0.15,
+     0.9445277361319341
+    ],
+    [
+     0.17,
+     0.9518332135154565
+    ],
+    [
+     0.19,
+     0.9418360196215837
+    ],
+    [
+     0.21,
+     0.9145183175033921
+    ],
+    [
+     0.25,
+     0.8174651303820497
+    ],
+    [
+     0.29,
+     0.5747126436781609
+    ]
+   ],
+   "prompt_f1": 0.5023094688221709,
+   "failures": [
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 2.63,
+     "end_s": 8.27,
+     "frames": 170,
+     "mid_frame": 164,
+     "mean_signal": 0.265
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 15.43,
+     "end_s": 19.07,
+     "frames": 110,
+     "mid_frame": 518,
+     "mean_signal": 0.27
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "smile",
+     "start_s": 45.2,
+     "end_s": 47.97,
+     "frames": 84,
+     "mid_frame": 1398,
+     "mean_signal": 0.166
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "smile",
+     "start_s": 45.5,
+     "end_s": 48.07,
+     "frames": 78,
+     "mid_frame": 1404,
+     "mean_signal": 0.265
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "look_down",
+     "start_s": 40.9,
+     "end_s": 43.37,
+     "frames": 75,
+     "mid_frame": 1264,
+     "mean_signal": 0.232
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "look_down",
+     "start_s": 41.0,
+     "end_s": 43.47,
+     "frames": 75,
+     "mid_frame": 1267,
+     "mean_signal": 0.235
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 31.3,
+     "end_s": 33.1,
+     "frames": 55,
+     "mid_frame": 966,
+     "mean_signal": 0.285
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 61.37,
+     "end_s": 63.07,
+     "frames": 52,
+     "mid_frame": 1867,
+     "mean_signal": 0.271
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 13.13,
+     "end_s": 14.37,
+     "frames": 38,
+     "mid_frame": 413,
+     "mean_signal": 0.262
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 9.93,
+     "end_s": 10.87,
+     "frames": 29,
+     "mid_frame": 312,
+     "mean_signal": 0.28
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 11.53,
+     "end_s": 12.23,
+     "frames": 22,
+     "mid_frame": 357,
+     "mean_signal": 0.293
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 33.97,
+     "end_s": 34.67,
+     "frames": 22,
+     "mid_frame": 1030,
+     "mean_signal": 0.28
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 55.83,
+     "end_s": 56.47,
+     "frames": 20,
+     "mid_frame": 1685,
+     "mean_signal": 0.265
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 8.73,
+     "end_s": 9.37,
+     "frames": 20,
+     "mid_frame": 272,
+     "mean_signal": 0.285
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "head_turn",
+     "start_s": 36.4,
+     "end_s": 37.0,
+     "frames": 19,
+     "mid_frame": 1101,
+     "mean_signal": 0.245
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 1.47,
+     "end_s": 1.97,
+     "frames": 16,
+     "mid_frame": 52,
+     "mean_signal": 0.287
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 14.73,
+     "end_s": 15.23,
+     "frames": 16,
+     "mid_frame": 450,
+     "mean_signal": 0.273
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 43.5,
+     "end_s": 43.97,
+     "frames": 15,
+     "mid_frame": 1312,
+     "mean_signal": 0.288
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "head_turn",
+     "start_s": 39.2,
+     "end_s": 39.63,
+     "frames": 14,
+     "mid_frame": 1183,
+     "mean_signal": 0.274
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 48.0,
+     "end_s": 48.43,
+     "frames": 14,
+     "mid_frame": 1447,
+     "mean_signal": 0.213
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 55.53,
+     "end_s": 55.87,
+     "frames": 11,
+     "mid_frame": 1671,
+     "mean_signal": 0.293
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 54.23,
+     "end_s": 54.53,
+     "frames": 10,
+     "mid_frame": 1632,
+     "mean_signal": 0.273
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "head_turn",
+     "start_s": 37.07,
+     "end_s": 37.37,
+     "frames": 10,
+     "mid_frame": 1117,
+     "mean_signal": 0.269
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 44.9,
+     "end_s": 45.17,
+     "frames": 9,
+     "mid_frame": 1351,
+     "mean_signal": 0.275
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 53.93,
+     "end_s": 54.2,
+     "frames": 9,
+     "mid_frame": 1622,
+     "mean_signal": 0.291
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 50.93,
+     "end_s": 51.17,
+     "frames": 8,
+     "mid_frame": 1532,
+     "mean_signal": 0.28
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 43.4,
+     "end_s": 43.6,
+     "frames": 7,
+     "mid_frame": 1305,
+     "mean_signal": 0.297
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 24.03,
+     "end_s": 24.2,
+     "frames": 6,
+     "mid_frame": 724,
+     "mean_signal": 0.273
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "head_turn",
+     "start_s": 37.9,
+     "end_s": 38.07,
+     "frames": 6,
+     "mid_frame": 1140,
+     "mean_signal": 0.271
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 9.33,
+     "end_s": 9.43,
+     "frames": 4,
+     "mid_frame": 282,
+     "mean_signal": 0.273
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 11.03,
+     "end_s": 11.13,
+     "frames": 4,
+     "mid_frame": 333,
+     "mean_signal": 0.295
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 48.93,
+     "end_s": 49.03,
+     "frames": 4,
+     "mid_frame": 1470,
+     "mean_signal": 0.281
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 52.33,
+     "end_s": 52.43,
+     "frames": 4,
+     "mid_frame": 1572,
+     "mean_signal": 0.285
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 44.8,
+     "end_s": 44.87,
+     "frames": 3,
+     "mid_frame": 1345,
+     "mean_signal": 0.248
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 48.1,
+     "end_s": 48.17,
+     "frames": 3,
+     "mid_frame": 1444,
+     "mean_signal": 0.262
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 52.53,
+     "end_s": 52.6,
+     "frames": 3,
+     "mid_frame": 1577,
+     "mean_signal": 0.247
+    },
+    {
+     "clip": "anss_normal",
+     "error": "said CLOSED, was open",
+     "condition": "frontal",
+     "start_s": 63.33,
+     "end_s": 63.4,
+     "frames": 3,
+     "mid_frame": 1901,
+     "mean_signal": 0.284
+    },
+    {
+     "clip": "sammi_normal",
+     "error": "said CLOSED, was open",
+     "condition": "head_turn",
+     "start_s": 37.63,
+     "end_s": 37.7,
+     "frames": 3,
+     "mid_frame": 1130,
+     "mean_signal": 0.257
+    }
+   ],
+   "speed": {
+    "mean": 25.244664444517905,
+    "median": 24.83579999898211,
+    "p95": 28.901300000143237,
+    "frames": 3780,
+    "added_mb": 92.868608,
+    "peak_mb": 208.42496
+   }
+  }
+ }
+}

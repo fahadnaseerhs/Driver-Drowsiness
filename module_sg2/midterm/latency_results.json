@@ -1,0 +1,68 @@
+{
+  "env": {
+    "cpu": "Intel(R) Core(TM) i9-10885H CPU @ 2.40GHz",
+    "logical_cores": 16,
+    "gpu": "Quadro RTX 3000",
+    "gpu_used": false,
+    "os": "Windows 10 (10.0.26200)",
+    "python": "3.11.9",
+    "opencv": "4.11.0",
+    "numpy": "1.26.4",
+    "resolution": "1280x720",
+    "source": "sample.mp4",
+    "warmup_frames": 30,
+    "captured_frames": 330,
+    "mediapipe": "0.10.14",
+    "dlib": "19.24.6"
+  },
+  "results": [
+    {
+      "algo": "primary",
+      "name": "MediaPipe Face Mesh + EAR",
+      "timed_frames": 300,
+      "face_found_pct": 100.0,
+      "total": {
+        "mean_ms": 5.700997667299816,
+        "median_ms": 5.638100003125146,
+        "p95_ms": 6.2972000014269724,
+        "fps": 175.40789496123992
+      },
+      "landmarks": {
+        "mean_ms": 5.679406000417657,
+        "median_ms": 5.617250004434027,
+        "p95_ms": 6.278000000747852,
+        "fps": 176.07475146634368
+      },
+      "ear": {
+        "mean_ms": 0.02159166688215919,
+        "median_ms": 0.01700000575510785,
+        "p95_ms": 0.04510000871960074,
+        "fps": 46314.16395305183
+      }
+    },
+    {
+      "algo": "backup",
+      "name": "dlib HOG + 68-landmark EAR",
+      "timed_frames": 300,
+      "face_found_pct": 100.0,
+      "total": {
+        "mean_ms": 23.794692000810755,
+        "median_ms": 23.227350000524893,
+        "p95_ms": 25.34570000716485,
+        "fps": 42.02617961879595
+      },
+      "landmarks": {
+        "mean_ms": 23.77556833375517,
+        "median_ms": 23.201149997476023,
+        "p95_ms": 25.32010000140872,
+        "fps": 42.05998300281462
+      },
+      "ear": {
+        "mean_ms": 0.01912366705558573,
+        "median_ms": 0.018699996871873736,
+        "p95_ms": 0.022599997464567423,
+        "fps": 52291.2262116546
+      }
+    }
+  ]
+}

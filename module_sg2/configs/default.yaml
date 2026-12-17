@@ -6,3 +6,12 @@ min_blink_s: 0.06          # shorter than this is landmark jitter, not a blink
 max_blink_s: 0.50          # longer than this is a closure, not a blink
 normalise_by_baseline: false   # per-driver EAR normalisation; enable only with evidence
 baseline_alpha: 0.01           # how fast the open-eye baseline adapts when enabled
+
+# Method 2 (learned blink score, src/blink_score.py): 0 = open, 1 = closed.
+# Set on the midterm clip only, never on the Lab 11 test clip.
+blink_score_threshold: 0.35
+blink_score_hysteresis: 0.05
+
+# Method 3 (dlib landmarks + EAR). dlib places the eyelid points differently from
+# MediaPipe, so it needs its own threshold. Set on the midterm clip only.
+dlib_ear_threshold: 0.29

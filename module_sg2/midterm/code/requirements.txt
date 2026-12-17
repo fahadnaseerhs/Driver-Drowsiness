@@ -1,0 +1,9 @@
+# SG-2 midterm demo + benchmark. Python 3.10-3.12 (3.11 tested on Windows 11).
+# mediapipe 0.10.14 = the version SG-1 is pinned to (legacy mp.solutions FaceMesh API);
+# and it ships no wheels for Python >= 3.13.
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86   # what mediapipe 0.10.14 pulls in; pinned so only ONE cv2 is installed
+mediapipe==0.10.14
+PyYAML==6.0.2
+# Backup algorithm (--algo backup): prebuilt dlib wheel, no CMake / Visual Studio needed.
+dlib-bin==19.24.6

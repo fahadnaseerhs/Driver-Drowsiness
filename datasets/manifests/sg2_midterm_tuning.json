@@ -1,0 +1,170 @@
+{
+  "name": "sg2_midterm_tuning",
+  "split": "train",
+  "created": "2026-12-17",
+  "source": "self-recorded",
+  "warning": "TUNING CLIP, NOT A FAIR TEST. The midterm video has the EAR method's own eye outline and alert banner drawn on the frames, which favours the two MediaPipe methods and disturbs all three. It was also used to set the blink-score and dlib thresholds. Use the speed and memory columns; do not quote the accuracy columns.",
+  "notes": "module_sg2/midterm/demo_video.mp4, real webcam recording of one person. Labelled by looking at eye close-ups; frames that were unclear are marked ignore.",
+  "clips": [
+    {
+      "file": "module_sg2/midterm/demo_video.mp4",
+      "sha256": "3f56921164d6e63168c94dc74e24d45460827f837bd43fc70880237086714ad5",
+      "duration_s": 30.05,
+      "subject": "s01",
+      "glasses": false,
+      "lighting": "indoor",
+      "ground_truth": {
+        "eyes_closed_s": [
+          [
+            4.95,
+            6.3
+          ],
+          [
+            7.25,
+            8.8
+          ],
+          [
+            21.05,
+            24.5
+          ]
+        ],
+        "yawn_s": [],
+        "drowsy_episodes_s": [
+          [
+            21.05,
+            24.5
+          ]
+        ]
+      },
+      "sg2": {
+        "margin_s": 0.0,
+        "segments": [
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 0.5,
+            "end_s": 2.3
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 2.3,
+            "end_s": 2.65,
+            "prompt": "one natural blink"
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 2.65,
+            "end_s": 4.85
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 5.0,
+            "end_s": 6.2
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 6.2,
+            "end_s": 6.4
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 6.4,
+            "end_s": 7.2
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 7.2,
+            "end_s": 7.45
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 7.45,
+            "end_s": 8.6
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 8.6,
+            "end_s": 8.9
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 8.9,
+            "end_s": 10.8
+          },
+          {
+            "label": "open",
+            "condition": "head_turn",
+            "start_s": 10.8,
+            "end_s": 11.45
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 11.45,
+            "end_s": 11.85,
+            "prompt": "blink while the head is turned"
+          },
+          {
+            "label": "open",
+            "condition": "head_turn",
+            "start_s": 11.85,
+            "end_s": 13.1
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 13.1,
+            "end_s": 19.1,
+            "prompt": "leaves the frame, comes back, motion blur"
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 19.1,
+            "end_s": 21.0
+          },
+          {
+            "label": "closed",
+            "condition": "frontal",
+            "start_s": 21.1,
+            "end_s": 24.3
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 24.3,
+            "end_s": 24.55
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 24.55,
+            "end_s": 26.8
+          },
+          {
+            "label": "ignore",
+            "condition": "frontal",
+            "start_s": 26.8,
+            "end_s": 29.4,
+            "prompt": "rapid blinking, too fast to label by eye"
+          },
+          {
+            "label": "open",
+            "condition": "frontal",
+            "start_s": 29.4,
+            "end_s": 30.05
+          }
+        ]
+      }
+    }
+  ]
+}

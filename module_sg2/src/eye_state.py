@@ -84,6 +84,24 @@ class EyeStateAnalyser:
         self._open_baseline: float | None = None
         self.blink_count = 0
 
+    def _signal(self, ear: float) -> float | None:
+        """Openness value the Schmitt trigger compares with ``ear_threshold``.
+
+        Here it is the EAR itself. ``BlinkScoreAnalyser`` overrides it, so every
+        method shares one blink / closure state machine. None = cannot decide.
+        """
+        if not self.normalise:
+            return ear
+        # Optional per-subject normalisation against the running open baseline.
+        if self._open_baseline is None:
+            self._open_baseline = ear
+        elif not self._is_closed:
+            a = self.baseline_alpha
+            self._open_baseline = (1 - a) * self._open_baseline + a * ear
+        if self._open_baseline and self._open_baseline > 1e-6:
+            return ear / self._open_baseline * 0.30      # scale to the open-eye nominal
+        return ear
+
     # ----------------------------------------------------------------------- #
     def process(self, face: FaceResult) -> EyeResult:
         """FaceResult -> EyeResult. Never raises; returns valid=False with a reason."""
@@ -110,16 +128,10 @@ class EyeStateAnalyser:
 
         ear = sum(available) / len(available)
 
-        # Optional per-subject normalisation against the running open baseline.
-        ear_eff = ear
-        if self.normalise:
-            if self._open_baseline is None:
-                self._open_baseline = ear
-            elif not self._is_closed:
-                a = self.baseline_alpha
-                self._open_baseline = (1 - a) * self._open_baseline + a * ear
-            if self._open_baseline and self._open_baseline > 1e-6:
-                ear_eff = ear / self._open_baseline * 0.30   # scale to the open-eye nominal
+        ear_eff = self._signal(ear)
+        if ear_eff is None:
+            self._is_closed, self._closure_s = False, 0.0
+            return EyeResult.empty(face.frame_id, ts, reason="no_eye_score")
 
         # Schmitt trigger: fall below (T - h) to close, rise above (T + h) to open.
         lo = self.ear_threshold - self.hysteresis
