@@ -60,7 +60,7 @@ def replay(frames, open_ear):
 
 
 def toggles(rows, key):
-    return sum(1 for a, b in zip(rows, rows[1:]) if a[key] != b[key])
+    return sum(1 for a, b in zip(rows, rows[1:], strict=False) if a[key] != b[key])
 
 
 def first_time(rows, cond, after=0.0):
