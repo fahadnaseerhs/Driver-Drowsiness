@@ -10,6 +10,17 @@ method selected on YawDD (Config B, F1 0.95). Jetson timing not yet measured.
 > See [`yawn_cues/docs/DECISION.md`](yawn_cues/docs/DECISION.md) and
 > [`yawn_cues/docs/INTERFACE.md`](yawn_cues/docs/INTERFACE.md). Raw videos are not
 > committed (YawDD terms); only per-frame feature CSVs and labels.
+>
+> ## Demo videos
+
+**Live webcam demo** (desktop CPU, about 2 min). Config B (lip-opening rule) raises yawn alerts in real time, logged in the terminal at 5.3 s, 12.4 s and 20.5 s; then the same run with Config C (window classifier). Overlay shows the outer-lip opening, MAR, alert count and the last 6 s of the signal.
+
+https://github.com/user-attachments/assets/bf4ed4dc-59e9-4212-bb9c-816cbb29742c
+
+**Short clip** (phone recording, 4 s). Config B flagging a yawn with confidence 1.00; the yellow line is the outer-lip opening measure.
+
+https://github.com/user-attachments/assets/c91c95fd-bfbb-4986-b51a-a602ac1080c0
+
 
 ## 1. Purpose
 
