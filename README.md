@@ -5,6 +5,26 @@ them when they start to fall asleep.
 
 ---
 
+## Deliverables — where everything is
+
+All final deliverables are in [`deliverables/`](deliverables/). Module demo videos sit in each module's `demo/` folder.
+
+| Deliverable | Exact path |
+|---|---|
+| System Engineering Document (OEL) | [`deliverables/OEL_System_Engineering_Document_G2-D1.docx`](deliverables/OEL_System_Engineering_Document_G2-D1.docx) |
+| SEECS CV Face-Off presentation | [`deliverables/FaceOff_Presentation_Vigil_Driver_Monitoring.pptx`](deliverables/FaceOff_Presentation_Vigil_Driver_Monitoring.pptx) |
+| Complete end-to-end demo video (Jetson Orin Nano, 60 s) | [`deliverables/end_to_end_demo_jetson.mp4`](deliverables/end_to_end_demo_jetson.mp4) |
+| SG-2 demo: EAR vs blink score, side by side | [`module_sg2/lab11/demo/compare_ear_vs_blink_score.mp4`](module_sg2/lab11/demo/compare_ear_vs_blink_score.mp4) |
+| SG-2 demo: drowsiness alert from blink score | [`module_sg2/lab11/demo/drowsiness_demo_blink_score.mp4`](module_sg2/lab11/demo/drowsiness_demo_blink_score.mp4) |
+| SG-2 midterm demo | [`module_sg2/midterm/demo_video.mp4`](module_sg2/midterm/demo_video.mp4) |
+| SG-3 demo: live webcam, Config B and Config C | [`module_sg3/demo/sg3_live_demo_configB_C.mp4`](module_sg3/demo/sg3_live_demo_configB_C.mp4) |
+| SG-3 demo: short yawn clip, Config B | [`module_sg3/demo/sg3_yawn_clip_configB.mp4`](module_sg3/demo/sg3_yawn_clip_configB.mp4) |
+| SG-4 demo: live temporal panel | [`module_sg4/demo/sg4_temporal_demo.mp4`](module_sg4/demo/sg4_temporal_demo.mp4) |
+| Team, roles and planning docs | [`documentation/`](documentation/) (team, roadmap, RACI, risk register, algorithm selection) |
+| Project board | [GitHub Projects](https://github.com/fahadnaseerhs/Driver-Drowsiness/projects) |
+
+---
+
 ## 1. What is this project?
 
 A drowsy driver is dangerous: eyes close for a second too long, blinks get slow,
