@@ -4,6 +4,9 @@
 **Status:** 🟡 **AMBER** — baseline works, but a known structural problem holds the
 alarm on for 3 s after the driver recovers. See §7.
 
+**Demo:** [`demo/sg4_temporal_demo.mp4`](demo/sg4_temporal_demo.mp4) (39 s): the live dashboard with the
+SG-4 panel (PERCLOS, blink baseline, microsleeps, yawns over 3 min, nods) next to SG-1 to SG-3 and the SG-5 decision.
+
 ## 1. Purpose
 
 Turn frame-level cues into **behaviour over time**. This is the module that makes the
