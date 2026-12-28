@@ -15,6 +15,9 @@ Report, how to run, results and limits: [`lab11/README.md`](lab11/README.md).
 python module_sg2/lab11/app.py        # choose the algorithm, then live camera / video / CSV
 ```
 
+Demo videos: [EAR and blink score side by side](lab11/demo/compare_ear_vs_blink_score.mp4) ·
+[blink score with drowsiness alert](lab11/demo/drowsiness_demo_blink_score.mp4).
+
 Real output for SG-4: [`results/lab11/for_sg4/`](results/lab11/for_sg4/).
 
 ## Midterm submission
