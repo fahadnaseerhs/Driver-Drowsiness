@@ -54,6 +54,18 @@ The same without questions:
 
 Window keys: `q` quit, `r` reset counters, `[` `]` threshold, `m` mirror.
 
+## Demo videos
+
+| Video | What it shows | Watch for |
+|---|---|---|
+| [`compare_ear_vs_blink_score.mp4`](demo/compare_ear_vs_blink_score.mp4) | EAR (left) and the blink score (right) on the same clip | 0:47: during a smile EAR raises a false alert, the blink score stays OPEN |
+| [`drowsiness_demo_blink_score.mp4`](demo/drowsiness_demo_blink_score.mp4) | the primary method, the blink score, on the other clip | 0:22 and 0:58: alert after the eyes have been closed for 1.5 s |
+
+Both are 64 s. They were made from the two test clips with the drawing code of `app.py`. The
+methods ran on the original frames. Afterwards the background was blurred, because other people
+are visible in it, and the alert banner was moved down so that it does not cover the eyes. The
+red alert is SG-2's own demo alert. The team's decision is made by SG-4 and SG-5.
+
 ## Input and output
 
 **Input from SG-1.** Either frames passed through SG-1's `FaceLandmarkDetector`, or a file:
