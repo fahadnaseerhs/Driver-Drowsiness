@@ -13,7 +13,7 @@ All final deliverables are in [`deliverables/`](deliverables/). Module demo vide
 |---|---|
 | System Engineering Document (OEL) | [`deliverables/OEL_System_Engineering_Document_G2-D1.docx`](deliverables/OEL_System_Engineering_Document_G2-D1.docx) |
 | SEECS CV Face-Off presentation | [`deliverables/FaceOff_Presentation_Vigil_Driver_Monitoring.pptx`](deliverables/FaceOff_Presentation_Vigil_Driver_Monitoring.pptx) |
-| Complete end-to-end demo video (Jetson Orin Nano, 60 s) | [`deliverables/end_to_end_demo_jetson.mp4`](deliverables/end_to_end_demo_jetson.mp4) |
+| Demo video on the Jetson Orin Nano (SG-1 landmarks + live CPU/GPU profiling, 60 s) | [`deliverables/end_to_end_demo_jetson.mp4`](deliverables/end_to_end_demo_jetson.mp4) |
 | SG-2 demo: EAR vs blink score, side by side | [`module_sg2/lab11/demo/compare_ear_vs_blink_score.mp4`](module_sg2/lab11/demo/compare_ear_vs_blink_score.mp4) |
 | SG-2 demo: drowsiness alert from blink score | [`module_sg2/lab11/demo/drowsiness_demo_blink_score.mp4`](module_sg2/lab11/demo/drowsiness_demo_blink_score.mp4) |
 | SG-2 midterm demo | [`module_sg2/midterm/demo_video.mp4`](module_sg2/midterm/demo_video.mp4) |
