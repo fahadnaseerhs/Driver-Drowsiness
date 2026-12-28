@@ -1,6 +1,6 @@
 # SG-4 — Temporal Behaviour Analysis
 
-**Owners:** NUST 459631, 481329 — *confirm names, see `documentation/team.md`*
+**Owners:** NUST Rija Shah(459631), Hamza Jahangir (481329) — * see `documentation/team.md`*
 **Status:** 🟡 **AMBER** — baseline works, but a known structural problem holds the
 alarm on for 3 s after the driver recovers. See §7.
 
